@@ -1,0 +1,22 @@
+# Open questions
+
+Seeded from the six tensions in `PLAN.md`, extended in S1 from the prior art (`prior-art.md`). Each has an owner thread.
+
+1. **(T4)** Breaking news is the cache-miss case. What does the system offer when no verdict exists yet, and in the hours when harm is highest?
+2. **(T2)** What is the key? A prefix-style exact hash won't survive paraphrase, syndication or edits. Should the key be at claim level, event level, or a hierarchy? *Prior art: prefix caching is exact and position-dependent; working systems use two stages (cheap candidate match, then strict check).*
+3. **(T5)** Who verifies the verifier? One canonical truth, or plural attestations where each consumer picks a trust policy? *Largely answered: plural verifiers with bridging (D10), scoring on survival and planted tests (D24), a transparency log nobody can rewrite (D31).*
+4. **(T6)** If sponsors pay, how do we prevent selection bias (the payer decides what gets checked) and royalty farming (sybil sponsors verifying their own claims)? *Prior art: every open per-reuse payout got farmed; Content ID survives only with vetted claimants.*
+5. **(T3)** What should "no verdict yet" look like so it doesn't read as "probably fine"? *Prior art: implied truth effect (Pennycook 2020, no independent replication found); suggests a visible "not checked" state.*
+6. **(T3)** What is the minimum verdict a consumer sees *before* consuming, and what does an agent get?
+7. **(T0, T6)** What does a verdict assert: truth, a probability, or a bet that the claim will survive scrutiny? Who resolves the bet, when, and what happens to claims that never resolve (intent, values, unobservables)? (from idea #10)
+8. **(T1, T3) Before vs. after.** The one study found (Brashier 2021) says a correction after reading beats a label before. Is our answer to skip or delay the story rather than label it, or that agents are different?
+9. **(T4) The hard part isn't computing a verdict.** AI and crowds make verdicts cheap; trust and speed on *contested* claims are scarce. What does the record do about the contested few percent?
+10. **(T5) P2P suits storage, not lookup.** Can the P2P intuition survive as storing and replicating signed records, with lookup done another way (local filter, relay, PIR)? *Answered: yes (D31, D33).*
+11. **(T1) The consumer left before.** Google switched off its fact-check display for low use. Who actually wants this lookup: people, platforms, or agents?
+12. **(T4) Verdict supply is shrinking.** Fact-checking projects decline each year, and keying creates no verdicts. Where do verdicts come from at scale?
+13. **(T6) Who earns, and from what money?** Candidate earners: sponsors, evidence finders, verifiers, evidence raters. Royalties are paid on survival, not on lookups. So where does the royalty money come from: sponsors' deposits, a pool funded by consumers (platforms, agents) via bundles or licences, or both? (Raised 2026-11-09.)
+14. **(T5, T6, Stage 5) What stops AI labs from simply taking the model?** User flags this as serious. Candidate answers: (a) be a **protocol, not a company**, so a lab adopting it is a win, not a loss (pulls forward the parked "open protocol vs company" question); (b) **network effects** of finders and verifiers, a two-sided market that is hard to copy; (c) **accumulated signed track records**, since trust takes years to rebuild; (d) **neutrality**, since a lab can't credibly check claims about itself or its own model's answers. (Raised 2026-11-09.)
+15. **(T4, T5) Eyewitnesses: with protections, or not yet?** They supply the most valuable primary evidence and carry the most risk (fabricated captures, danger to identifiable witnesses). Would be settled by: how much breaking-news primary evidence comes from witnesses vs. publishers, and whether anonymous submission can be made safe from fabrication. (Raised 2026-11-22, D19.) *Resolved by D35: include with protections.*
+16. **(T5) Sensitive media vs. "never hide information" (D15).** Perceptual hashes of intimate or victim imagery can partly reconstruct the image, so publishing them leaks the content. Is a carve-out needed, and how narrow? (From the evidence research, 2026-11-22.) *Largely answered by D32: such imagery is stored nowhere in the open; the log holds only a salted cryptographic hash, never a reversible perceptual hash.*
+
+Not yet owned (parked for Stage 5): bootstrap / go-to-market, legal exposure for verifiers and the store. ("Open protocol vs company" is now part of Q14.)

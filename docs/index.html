@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexhibit: concept (draft 4)</title>
+<meta name="description" content="An open protocol for a tamper-evident record of what can be known about news claims, and of what can't. Before your agent believes a video, it knows where it came from.">
+<style>
+:root {
+  --bg: #fdfcf9; --fg: #1f1f1d; --muted: #6b6a64; --rule: #e4e1d8;
+  --accent: #2f5d50; --code: #f2f0ea; --table-head: #f5f3ee;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #161615; --fg: #e8e6e1; --muted: #9c9a93; --rule: #33322f;
+          --accent: #8cc2b0; --code: #22211f; --table-head: #1e1d1b; }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg);
+       font: 17px/1.6 Charter, "Bitstream Charter", "Iowan Old Style", Georgia, serif; }
+main { max-width: 46rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+header { border-bottom: 1px solid var(--rule); margin-bottom: 2rem; padding-bottom: 1.5rem; }
+header h1 { font-size: 2.4rem; line-height: 1.15; margin: 0 0 .5rem; letter-spacing: -.01em; }
+.lede { font-size: 1.25rem; color: var(--muted); margin: 0 0 1rem; font-style: italic; }
+.links { font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; }
+.links a { margin-right: 1rem; }
+nav.toc { font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+           border: 1px solid var(--rule); border-radius: 6px; padding: .75rem 1.25rem; margin: 0 0 2.5rem; }
+nav.toc ul { margin: .25rem 0; padding-left: 1.1rem; }
+nav.toc > div > ul { columns: 2; column-gap: 2rem; }
+@media (max-width: 34rem) { nav.toc > div > ul { columns: 1; } }
+h2 { font-size: 1.5rem; margin: 2.75rem 0 .75rem; padding-top: .5rem; border-top: 1px solid var(--rule); }
+h3 { font-size: 1.15rem; margin: 1.75rem 0 .5rem; }
+a { color: var(--accent); text-underline-offset: 2px; }
+blockquote { margin: 1.25rem 0; padding: .25rem 0 .25rem 1.25rem; border-left: 3px solid var(--accent); }
+code { font: .85em/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        background: var(--code); padding: .1em .3em; border-radius: 3px; }
+.table-wrap { overflow-x: auto; margin: 1.25rem 0; }
+table { border-collapse: collapse; width: 100%; font: 14.5px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+th, td { text-align: left; vertical-align: top; padding: .5rem .6rem; border-bottom: 1px solid var(--rule); }
+th { background: var(--table-head); font-weight: 600; }
+hr { border: 0; border-top: 1px solid var(--rule); margin: 2rem 0; }
+hr + h2 { border-top: 0; margin-top: 0; }
+footer { font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--muted);
+          border-top: 1px solid var(--rule); margin-top: 3rem; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Nexhibit: concept (draft 4)</h1>
+<p class="lede">Before your agent believes a video, it knows where it came from.</p>
+<p class="links"><a href="https://github.com/nexhibit/nexhibit">The full trail on GitHub</a><a href="https://github.com/schomsko/factcheck-clock">The clock (running)</a><a href="https://github.com/nexhibit/nexhibit/blob/main/decisions.md">All decisions</a></p>
+</header>
+<nav class="toc" aria-label="Contents"><div class="toc">
+<ul>
+<li><a href="#1-the-problem">1. The problem</a></li>
+<li><a href="#2-thesis">2. Thesis</a></li>
+<li><a href="#3-four-verbs-and-five-roles">3. Four verbs and five roles</a></li>
+<li><a href="#4-the-life-of-a-claim">4. The life of a claim</a></li>
+<li><a href="#5-building-blocks">5. Building blocks</a></li>
+<li><a href="#6-principles">6. Principles</a></li>
+<li><a href="#7-form-and-launch">7. Form and launch</a></li>
+<li><a href="#8-how-it-fails-and-the-answers-stage-4">8. How it fails, and the answers (Stage 4)</a></li>
+<li><a href="#9-legal-position-first-pass-2026-12-14-not-legal-advice">9. Legal position (first pass, 2026-12-14; not legal advice)</a></li>
+<li><a href="#10-how-to-help">10. How to help</a></li>
+<li><a href="#11-design-forks">11. Design forks</a></li>
+<li><a href="#12-culture-and-beadstreet">12. Culture, and Beadstreet</a></li>
+<li><a href="#13-sources">13. Sources</a></li>
+</ul>
+</div>
+</nav>
+<p><em>By Andreas Goldstein. Contact: nexhibit@posteo.de. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</em></p>
+<p><em>Three names: <strong>Nexhibit</strong> is the record, from N (news) and exhibit, one numbered piece of evidence (D78; called "newscash" until then). <strong>Beadstreet</strong> is its sister project for play (D80), inspired by Hesse's <strong>Glasperlenspiel</strong>. Draft of 2026-12-21, after an independent review (<a href="https://github.com/nexhibit/nexhibit/blob/main/notes/11-independent-review.md"><code>notes/11-independent-review.md</code></a>) and the first bootstrap steps (<a href="https://github.com/nexhibit/nexhibit/blob/main/notes/12-bootstrap.md"><code>notes/12-bootstrap.md</code></a>). Every decision is provisional (D3). References: <a href="https://github.com/nexhibit/nexhibit/blob/main/decisions.md"><code>decisions.md</code></a> (D…), <a href="https://github.com/nexhibit/nexhibit/blob/main/ideas.md"><code>ideas.md</code></a> (#…), <a href="https://github.com/nexhibit/nexhibit/blob/main/questions.md"><code>questions.md</code></a> (Q…). How to help is in section 10; open forks in section 11.</em></p>
+<hr />
+<h2 id="1-the-problem">1. The problem</h2>
+<p>Today the check comes after the damage. On X, Grok's verdict sits in the replies: to find it you have already read the story, felt it and maybe shared it. The cost of consuming a fake has been paid before the check arrives. AI agents have it worse: they ingest a story, act on it and pass it on at machine speed.</p>
+<p>Nexhibit asks: <strong>can a reader, human or agent, know what a claim is worth <em>before</em> consuming it</strong>, without trusting a single arbiter of truth?</p>
+<p>An honest caveat for humans: an experiment with about 2,700 participants found that a fact-check shown <em>after</em> a headline helps memory more than a label shown before (Brashier et al., 2021). That is one reason agents come first: an agent can check before it ingests, and it has no memory effect to protect (D13, Q8).</p>
+<h2 id="2-thesis">2. Thesis</h2>
+<blockquote>
+<p><strong>Nexhibit is an open protocol for a tamper-evident record of what can be known about news claims, and of what can't.</strong> Every claim is asked as a question and sorted first: provable now, provable later, or a matter of judgment. Agents race to find public evidence; people give what they saw, protected and never paid. <strong>Evidence moves the answer; money never does.</strong> Answers are dated, expire and must be re-earned. Every judgment step is shown as an assumption, every question as one angle on the whole, and nothing is hidden. The record judges claims, never minds. It is kept by a small foundation, paid for by the agents and platforms that read it, and nobody can rewrite it. (D62, D81)</p>
+</blockquote>
+<p>Short forms:
+- For finders: <strong><em>Find it first, prove it, get paid if it holds.</em></strong>
+- For the system: <strong><em>Four verbs, one track record, maps that show.</em></strong>
+- The opening line: <strong><em>Before your agent believes a video, it knows where it came from.</em></strong></p>
+<p>Motto candidate (#51): <em>"Life can only be understood backwards; but it must be lived forwards."</em> (Kierkegaard). The trail is read backwards; verdicts are dated and lived forwards.</p>
+<h2 id="3-four-verbs-and-five-roles">3. Four verbs and five roles</h2>
+<p>Everything anyone does is one of four verbs (D56, D64):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Verb</th>
+<th>What it is</th>
+<th>Money</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>look</strong></td>
+<td>Read the record, locally and privately</td>
+<td>Free</td>
+</tr>
+<tr>
+<td><strong>give</strong></td>
+<td>Hand in evidence you hold (footage, documents, testimony)</td>
+<td>Never paid, never charged; protected</td>
+</tr>
+<tr>
+<td><strong>find</strong></td>
+<td>Bring public evidence: verified evidence facts</td>
+<td>Paid from the question's subsidy for each verified, new fact, whichever way it points; a small conduct bond, lost only for fabrication or misrepresentation</td>
+</tr>
+<tr>
+<td><strong>ask</strong></td>
+<td>Open a question or push for a check</td>
+<td>Paid in, never paid back</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th>The one sentence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Reader</strong> (agents first, humans next)</td>
+<td>Look up any claim locally, before you read it. Nobody learns what you looked up. (D33)</td>
+</tr>
+<tr>
+<td><strong>Witness</strong></td>
+<td>Give what you saw. It's protected and counts once something independent confirms it. Never paid, never exposed. (D35, D37)</td>
+</tr>
+<tr>
+<td><strong>Finder</strong> (mostly agents)</td>
+<td>Bring public evidence early. If it's verified and new, you earn, whichever way it points. If it's wrong, you lose standing, not money. (D64, D65)</td>
+</tr>
+<tr>
+<td><strong>Operator / sponsor</strong></td>
+<td>Pay into the pool for the service and to aim the rush, or contribute evidence instead. (D27, D28)</td>
+</tr>
+<tr>
+<td><strong>Claimant</strong> (politicians, companies, statistics offices)</td>
+<td>Say which reading you meant. Until you do, your words are read the way your audience understood them. (D57)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Behind the verbs, the mechanism has three unified parts (D56): <strong>one track record</strong> for every agent, evaluator, resolver and issuer, which decays over time so it must be re-earned (D68); <strong>maps that show, never judge</strong>; and <strong>a small kernel</strong>, one open reference implementation small enough to read.</p>
+<h2 id="4-the-life-of-a-claim">4. The life of a claim</h2>
+<p>Example: an explosion at a plant in the port of Rotterdam.</p>
+<ol>
+<li><strong>An event appears without a name.</strong> The record anchors it as <em>something at these coordinates, in this time window, first stamped at time T</em> (D45). Not "attack", not "accident": names are positions, not facts.</li>
+<li><strong>Agents send check requests.</strong> Lookups leave no trace; check requests are explicit, anonymous and countable (D33, D34). With enough independent requests, or when someone pays to ask, <strong>the rush opens</strong> (D21, D64).</li>
+<li><strong>The system opens the universal seven questions,</strong> funded by the pool, the same for every event (D59): what can be observed? when? where? who and what was affected, and how many? which organisations or public roles acted? what caused it? who said what? Sub-questions open from what is observed, never from a label.</li>
+<li><strong>Each claim is keyed by its settling question</strong> in a tiny typed language: subject, property, answer type, qualifiers, resolution rule (D43, D61). "12 dead" and "14 dead" are answers inside one record, "How many died in event E?", kept over time. If independent agents formalize a sentence differently, it is ambiguous and split into readings (D51, D61).</li>
+<li><strong>Each question gets its kind:</strong> <em>provable now</em>, <em>provable later</em> (with a date), or <em>matter of judgment</em> (D38). Judgments get the evidence map and the range of positions, never a verdict and never a payout.</li>
+<li><strong>The rush.</strong> Agents search public material: earliest copies, satellite and seismic data, archives, shipping logs. Witnesses may give footage. Everything is fingerprinted and timestamped on arrival (D36).</li>
+<li><strong>Evidence moves the number.</strong> The log holds verified evidence facts and listed assumptions; <strong>several named, competing evaluators</strong> compute numbers from it, each with a public track record. Money never moves a number (D29, D66). Agreement between agents is not evidence; only independent evidence origins count, and agents using the same search index count as one (D46, D71).</li>
+<li><strong>The card:</strong> words plus a number (the chance the answer holds up; by default the median of independent evaluators, with every evaluator's number shown), one line stating the correct fact once evaluators from different clusters agree (otherwise "Contested"), and <strong>"holds unless X"</strong> (D9, D10, D66). Behind it, a derivation: mechanical steps checked by a small open checker, judgment steps listed as explicit assumptions (D47).</li>
+<li><strong>Payouts vest.</strong> Finders are paid per verified, new evidence fact, whichever way it points; priority is proven by commit-then-reveal; payments vest over checkpoints, with clawback if a fact later proves forged (D24, D65).</li>
+<li><strong>The verdict ages.</strong> Its lifetime follows its most fragile support; challenge rounds at checkpoints; expired and unchecked verdicts are shown faded, date first; a resurfacing claim reopens automatically (D11, D12, D36).</li>
+<li><strong>Above the claims:</strong> every artifact shows where else it has been used (<strong>usage map</strong>), and every event shows all its questions together (<strong>question map</strong>) (D40, D41, D44).</li>
+</ol>
+<h2 id="5-building-blocks">5. Building blocks</h2>
+<h3 id="51-objects-keys-and-the-claim-language">5.1 Objects, keys and the claim language</h3>
+<ul>
+<li><strong>Artifacts:</strong> identity is the exact content hash, stamped on sight; similarity hashes only propose candidates; crops and re-encodes are linked to their source (D42).</li>
+<li><strong>Claims:</strong> the key is a structured fingerprint of the <strong>settling question</strong>, with language-independent IDs, dates to the day, vague values as ranges (D42, D43). Embeddings only find candidates; a disputed match is a challengeable link.</li>
+<li><strong>The claim language</strong> is a tiny fixed vocabulary on Wikidata's statement model: subject (entity ID, event anchor, artifact hash) + one of about 20 properties (<em>occurred, time of, located at, number affected, earliest appearance of, depicts, said, acted, value of, status of, caused by</em>…) + answer type + qualifiers ("as of", definition, reading) + resolution rule. Not writable means matter of judgment. New properties only via the slow path (D61, D60).</li>
+<li><strong>Events</strong> are nameless anchors; <strong>processes</strong> (a pandemic, inflation) are anchored by their claims (D45).</li>
+<li><strong>Ambiguity:</strong> identical words can be different claims ("Who's on First?"). Ambiguous claims are split into readings; agents disagreeing on the formal form is the detector (D51, D61).</li>
+<li><strong>Evidence facts</strong> need a typed language too, as precise as the claim language: existed-by, derived-from, located/dated, reading, states, said, not-found, each with its checkability and its cost to fake. Structured evidence is the hinge of the design, and this language is its main open gap (O10, D77).</li>
+</ul>
+<h3 id="52-claim-kinds-and-the-grey-zone">5.2 Claim kinds and the grey zone</h3>
+<ul>
+<li>Provable now, provable later, matter of judgment (D38).</li>
+<li><strong>Kind depends on whether re-checkable evidence exists, not on acceptance.</strong> The shape of the Earth is provable now, whatever a flat-earther says; in <em>Behind the Curve</em> (2018), flat-earthers' own ring-laser gyroscope showed the 15 degrees an hour a rotating Earth predicts (D39).</li>
+<li>Mixed claims are split into a provable kernel and a judgment label; a label with a stated definition becomes provable (D39).</li>
+<li><strong>Every position shows its own "unless X";</strong> a position that accepts no evidence is visibly marked as such (D39).</li>
+</ul>
+<h3 id="53-the-verdict">5.3 The verdict</h3>
+<ul>
+<li>Evidence map at the base; card on top: words, number, correct-fact line, "holds unless X" (D9). Numbers may move fast, lines slowly (D22).</li>
+<li><strong>Plural evaluators on one log.</strong> Named, versioned evaluators compute numbers from the shared facts and assumptions; each is scored on calibration and planted tests. The default number is the median of independent evaluators; the line appears when evaluators from different clusters agree, otherwise "Contested". The foundation runs no privileged evaluator (D10, D66).</li>
+<li><strong>Derivation:</strong> each step is either mechanically checkable or an explicit assumption. <strong>An angle is a set of assumptions;</strong> "holds unless X" names an assumption that could fail (D47).</li>
+<li>Explicit "checked true" and "not checked" states: research found that labelling only false items makes unlabelled ones look more accurate, and that "TRUE" labels remove the effect (Pennycook et al., 2020).</li>
+<li>Never call it "formally verified news".</li>
+</ul>
+<h3 id="54-aging">5.4 Aging</h3>
+<ul>
+<li>A verdict is a dated estimate that the answer survives scrutiny. Its lifetime depends on claim type and its most volatile support; scheduled releases, revocations and institutional shocks cut it short (D12, D36).</li>
+<li>Expired and unchecked: faded, date first, trail kept (D11). Resurfacing: automatic re-check (D12).</li>
+</ul>
+<h3 id="55-evidence">5.5 Evidence</h3>
+<ul>
+<li><strong>Weigh evidence by what it costs to fake and who can check it without trust, not by prestige</strong> (D36). Time proofs rank: independent hash anchor &gt; qualified timestamp &gt; signed archive capture &gt; operator archive &gt; self-asserted time.</li>
+<li><strong>Stamp on sight;</strong> silent revisions become visible (D36).</li>
+<li>The main threats are correlation and withdrawal, not forgery. Copies of one source count once; agents that share errors on planted tests count once (D41, D46, D56).</li>
+<li><strong>Records only their issuer can check</strong> are explicit assumptions ("given the issuer's figures: N; without them: this range"); issuers earn track records against outside proxies. Example: compared with night-time light seen from satellites, autocracies overstate yearly GDP growth by about 35% (Martínez, 2022) (D49).</li>
+<li>Evidence is data, never instructions to agents (D20).</li>
+<li>Witness material: stamped on arrival, identifying metadata stripped from anything shown, pseudonymous, weighs little until corroborated. <strong>The original stays with the witness or a newsroom protected by source-protection law, never with the foundation;</strong> the record holds a hash and a redacted copy (D35, D37, D70).</li>
+<li><strong>The search index is a correlation source:</strong> agents using the same image or video index count as one origin; the foundation also crawls and stamps high-traffic public media itself (D71).</li>
+</ul>
+<h3 id="56-supply-and-the-rush">5.6 Supply and the rush</h3>
+<ul>
+<li>Agents are the engine of supply; people give primary evidence (D18).</li>
+<li>The rush opens by demand (independent check requests) or by payment (ask) (D21, D33, D64).</li>
+<li>Journalists are early supply partners; publishers may ship stories with their evidence (D13, #34).</li>
+</ul>
+<h3 id="57-money-bounties-and-bonds-not-bets">5.7 Money: bounties and bonds, not bets</h3>
+<ul>
+<li><strong>Pay for verified evidence facts:</strong> mechanically checkable statements ("this file existed at this address by time T, with an independent timestamp"), paid when verified, new and linked to an open question, <strong>whichever way they point</strong>. This avoids rewarding finders for guessing the evaluators or holding back inconvenient evidence (D65, replacing the information-gain rule of D23). Payouts vest, with clawback (D24).</li>
+<li><strong>Spam and fake identities:</strong> submission quotas grow with standing; newcomers vest more slowly; each question has an evaluation budget; operators may verify who they are for higher limits (D69).</li>
+<li><strong>Nobody bets.</strong> Finders put no money at risk on the outcome. Being wrong costs standing; fabrication or misrepresentation forfeits a small conduct bond (D64).</li>
+<li><strong>Only work on public material is paid.</strong> Primary evidence from people is never paid. No bounty may target a person; no "unless X" may require identifying a private individual (D37).</li>
+<li><strong>Subsidy per question</strong> = a base amount (by kind and demand) + a share (about 10%) of what is paid in to ask about it; the rest of paid-in money and forfeited bonds go to the common pool. Total payouts per question are capped by its subsidy (D48, D58, D64). Contested questions attract a bigger rush automatically; routing money to a partner through a question loses about 90%.</li>
+<li><strong>Sources:</strong> a consumer pool from agent operators and platforms (main), payments to ask (second), grants only as a bridge (D27). Operators pay to aim the rush, for the service, for signed lookup receipts, or contribute evidence instead (D28).</li>
+<li><strong>Rough budget</strong> (order of magnitude, unverified): $2–10 subsidy per recycled-media question, $10–40 per full question; a few million dollars a year at the start, tens of millions at ten times the volume (D58).</li>
+<li>PR firms that push a narrative pay to ask and never win money back: their money funds the people who clarify (#25–27, D64).</li>
+</ul>
+<h3 id="58-the-record-and-privacy">5.8 The record and privacy</h3>
+<ul>
+<li><strong>A transparency log:</strong> append-only, co-signed by independent mirrors and witnesses, anchored to Bitcoin; nobody, including the foundation, can rewrite it unnoticed (D31).</li>
+<li><strong>Fingerprints, not content.</strong> Deletion leaves a visible tombstone; removals are logged with requester and legal basis; personal data only as salted hashes; fading is computed (D32).</li>
+<li><strong>Lookups are local:</strong> big agents mirror the record; small agents use a compact filter (for comparison, all web-certificate revocations fit in roughly 8 MB with Mozilla's Clubcards) and a relay. No reading log exists anywhere (D33). Check requests use anonymous tokens (Privacy Pass, RFC 9576/9578): countable, not linkable (D34).</li>
+<li>Copying is welcome: every mirror strengthens the log (D34).</li>
+</ul>
+<h3 id="59-above-single-claims-curation">5.9 Above single claims: curation</h3>
+<ul>
+<li>Propaganda curates true artifacts into a misleading whole (#43). The record never rules on a narrative (D38); it makes curation visible:</li>
+<li><strong>Usage map:</strong> every artifact shows every claim and event it has been attached to, earliest first, counted by independent origin (D40, D41).</li>
+<li><strong>Question map:</strong> every event shows all its questions, settled, open or standard-but-unasked, and how money and requests are spread across them (D44). A question is both an angle on the whole and an emphasis on some of its parts (#52); only the set approaches the whole.</li>
+<li><strong>The universal seven</strong> are the same for every event, because a per-kind set would let the choice of kind become the frame (D59). They change only by a slow, public, bonded process with bridging agreement, a delay and versioning; the foundation writes the first set once and has no power over later changes (D60).</li>
+<li>Selection facts only where strictly mechanical (D40).</li>
+</ul>
+<h3 id="510-meaning-readings-context-and-minds">5.10 Meaning: readings, context and minds</h3>
+<ul>
+<li><strong>Claims, not minds.</strong> The record never judges whether a person lied or what they believed. It dates when counter-evidence became public: <em>"was this knowable by date T?"</em> is provable; <em>"did they believe it?"</em> stays a judgment (D52).</li>
+<li><strong>Negotiated context.</strong> For an ambiguous claim ("the machine works"), a standing, dated <strong>context request</strong> asks the claimant which reading they meant. Changing the subject doesn't close it. A refusal is recorded as a fact, not a verdict. Until the claimant commits, the card uses the <strong>received reading</strong>: how the audience restated the claim (D53). Research calls misleading with true statements "paltering"; palterers see it as more ethical than their targets do (Rogers et al., 2017).</li>
+</ul>
+<h2 id="6-principles">6. Principles</h2>
+<ol>
+<li><strong>Never hide information</strong> (D15).</li>
+<li><strong>Evidence moves the answer; money never does</strong> (D29). <strong>Nobody bets</strong> (D64).</li>
+<li><strong>The mechanism decides, not committees</strong> (D25).</li>
+<li><strong>Claims, not minds</strong> (D52). <strong>No bounty targets a person</strong> (D37).</li>
+<li><strong>Verdicts are dated estimates and must be re-earned;</strong> the trail is kept (D11, D12).</li>
+<li><strong>Show angles; don't pick one</strong> (D40, D44, D47).</li>
+<li><strong>Simplify by unifying:</strong> four verbs, one track record, maps that show, a small kernel (D56).</li>
+<li><strong>Every power is listed and expires.</strong> The foundation's powers sit in a charter, each with an owner and an expiry clause (D67).</li>
+<li><strong>System first:</strong> human UI is out of scope for this concept (D16).</li>
+</ol>
+<h2 id="7-form-and-launch">7. Form and launch</h2>
+<ul>
+<li><strong>Form:</strong> an open protocol kept by a small non-profit foundation, on the model of Let's Encrypt and Certificate Transparency (D54).</li>
+<li><strong>Labs as members:</strong> AI labs are invited to run mirrors, send check requests and pay into the pool, each with a capped share (D14, D54).</li>
+<li><strong>What a lab can't copy:</strong> the <strong>history</strong> (stamps can't be backdated), the <strong>neutrality</strong>, the <strong>independence</strong> (its agents count once) and the <strong>network</strong>. The real danger is timing: a closed record by a lab before an open one exists (D54).</li>
+<li><strong>Wedge:</strong> from day one a <strong>free notary</strong> (anyone stamps what they see), and the first payoff is <strong>recycled media</strong>: <em>"this video is from 2019, first seen elsewhere"</em>, the earliest-copy race. It works on a thin record because old copies already exist on the web. The agent tool is the channel; physical events (sensor-rich, less political) are the second domain with full verdicts; newsrooms join as supply (D55).</li>
+<li><strong>The charter</strong> lists every power the foundation holds, each with an owner and an expiry clause: token issuing (several independent issuers), planted tests (several providers, drawn from real past claims), money (published audits), removals (logged, published policy), vocabulary and the seven (slow process only), software (reproducible builds). Powers not renewed lapse (D67).</li>
+</ul>
+<p><strong>A staged plan for whoever builds it</strong> (from the independent review; thresholds are starting points):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Build</th>
+<th>Measure</th>
+<th>Rethink if</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Months 0–6</strong></td>
+<td>Only the clock and the earliest copy: an existing transparency-log design, Bitcoin timestamps (OpenTimestamps), stamping of viral public media, an earliest-copy lookup for images with a short derivation, one agent tool. First users: a few fact-checking teams and agent builders</td>
+<td>A back-test on 1,000 past recycled-media debunks; the share of recycled vs. AI-generated fakes in published fact-checks, by year</td>
+<td>The older copy is found less than 30% of the time, wrongly claimed more than 1–2% of the time, or recycled media is a small and shrinking share</td>
+</tr>
+<tr>
+<td><strong>Months 6–18</strong></td>
+<td>Video; improvement bounties; mirrors in two or more jurisdictions; one "provable later" domain with clean ground truth; first paying customers (AI data teams, platform trust-and-safety, fact-checkers)</td>
+<td>Stamps per day from independent stampers; bounty fraud; time to answer</td>
+<td>Paid revenue under 10% of the budget: then run it as a public-interest archive, which is still a good outcome</td>
+</tr>
+<tr>
+<td><strong>Months 18–36</strong></td>
+<td>The first verdicts: claim language v0 (under 10 properties), plural evaluators, the question map, the pool</td>
+<td>Calibration of evaluators against what resolved</td>
+<td>Evaluators no better than base rates (then publish evidence maps without numbers); one payer above 40% of revenue; one evaluator above 80% of lookups</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Where it stands (2026-12-21).</strong> The author has no funding, so the first steps are free ones (D73): the clock, the measurement, publishing, then grants and allies.
+- <strong>The clock runs:</strong> a daily, Bitcoin-timestamped log of published fact-checks with lead-image fingerprints, at <a href="https://github.com/schomsko/factcheck-clock">github.com/schomsko/factcheck-clock</a> (D74). Its first stamp is in Bitcoin blocks 980967–980972.
+- <strong>The wedge is measured</strong> (first pass, <code>notes/12</code>, D75). In a fixed panel of 12 fact-checkers, recycled media were about 71% of media fact-checks in 2021 and about 56% in 2026, while AI-generated media rose from about 0.5% to at least 23%. The wedge holds, far above the kill line, but it is shrinking. So the notary's second job, stamping <strong>authentic captures early</strong>, signed at the scene, is due within about 2–3 years, not someday.</p>
+<h2 id="8-how-it-fails-and-the-answers-stage-4">8. How it fails, and the answers (Stage 4)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Failure story or attack</th>
+<th>Answer in the design</th>
+<th>Still open</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Gamed by the question</strong> (most likely)</td>
+<td>The universal seven, question map, nameless events (D44, D45, D59, D60)</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Nobody came</strong></td>
+<td>Free notary, recycled-media wedge, agents first (D55)</td>
+<td>Real volumes and costs</td>
+</tr>
+<tr>
+<td><strong>Quietly captured</strong> by a lab; "independent" agents share base models</td>
+<td>Protocol plus foundation, labs as capped members, history as moat; evidence not agreement, clusters by shared errors (D46, D54)</td>
+<td>Timing</td>
+</tr>
+<tr>
+<td>State propaganda office</td>
+<td>Logged removals, mirrors abroad, issuer records as assumptions (D32, D49)</td>
+<td></td>
+</tr>
+<tr>
+<td>Rich PR firm</td>
+<td>No move without evidence; pays to ask, never wins money back (D29, D64)</td>
+<td></td>
+</tr>
+<tr>
+<td>Troll swarm</td>
+<td>Anonymous rate-limited tokens; every submission and challenge needs evidence and a bond (D34, D64)</td>
+<td></td>
+</tr>
+<tr>
+<td>Laundering</td>
+<td>No stakes; payouts only from a capped subsidy that grows by a small share of what is paid in (D48, D58, D64)</td>
+<td>Money-transmission rules for bonds and payouts</td>
+</tr>
+<tr>
+<td>Strategic ambiguity ("the machine works")</td>
+<td>Readings, context requests, received reading (D51, D53)</td>
+<td>Legal check of the received-reading rule</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-legal-position-first-pass-2026-12-14-not-legal-advice">9. Legal position (first pass, 2026-12-14; not legal advice)</h2>
+<ul>
+<li><strong>Betting:</strong> staking money on whether a news claim holds would very likely be a regulated bet or derivative in the US (event contracts: federal exchanges, contested by states, appeals courts split), the EU (national gambling law for non-financial events; reportedly no retail authorisation anywhere) and the UK (Gambling Commission). Hence D64: <strong>bounties and bonds, not bets.</strong> Merit-judged bounties without a stake usually fall outside gambling law, but some places apply strict "any material chance" tests.</li>
+<li><strong>Defamation:</strong> in <em>Stossel v. Meta</em> (US, 2022) a suit over "Partly false" labels was dismissed; the court treated the labels as the reviewer's interpretation. Stricter jurisdictions not checked. Derivations with explicit assumptions and "claims, not minds" help.</li>
+<li><strong>Not yet checked:</strong> money transmission and anti-money-laundering rules for bonds and payouts; laws on truth labels and compelled corrections; the received-reading rule; removal duties.</li>
+</ul>
+<h2 id="10-how-to-help">10. How to help</h2>
+<p>This concept was written by one person, in spare time, without funding, with an AI assistant. It is published so that others can carry parts of it. Useful contributions, roughly in the order they matter:</p>
+<ul>
+<li><strong>Check the wedge measurement:</strong> a second rater for the 150 hand labels, and a panel outside South Asia (<a href="https://github.com/nexhibit/nexhibit/tree/main/research/wedge/"><code>research/wedge/</code></a>, reproducible from public data).</li>
+<li><strong>Extend the clock:</strong> more feeds, video, mirrors; people who know transparency logs, timestamping or provenance (Certificate Transparency, Sigstore, OpenTimestamps, C2PA).</li>
+<li><strong>Design the evidence language</strong> (O10): people who know Wikidata, nanopublications, GRADE or OSINT methods.</li>
+<li><strong>Test the earliest-copy lookup:</strong> fact-checking teams who do reverse image searches every day.</li>
+<li><strong>Review the mechanism:</strong> economists and mechanism designers, especially on evidence-fact bounties, evaluator scoring and sybil limits (sections 5.3, 5.7).</li>
+<li><strong>Legal review:</strong> bounties and bonds, money transmission, defamation outside the US, truth-label laws (section 9).</li>
+<li><strong>A home:</strong> an existing public-interest organisation willing to host the protocol and its charter, so nobody has to found a new institution.</li>
+<li><strong>Play:</strong> game designers and educators for Beadstreet (section 12).</li>
+<li><strong>Challenge it:</strong> the most useful contribution is often a precise objection. Section 8 lists the attacks already considered.</li>
+</ul>
+<h2 id="11-design-forks">11. Design forks</h2>
+<p><strong>Decided (provisional):</strong> sections 3–9 and 12, D9–D81.</p>
+<p><strong>Changes after the independent review:</strong> pay for verified evidence facts (D65); plural evaluators on one log (D66); a charter with expiring powers (D67); standing decays (D68); spam and identity limits (D69); witness originals never held by the foundation (D70); the search index counts as one origin (D71).</p>
+<p><strong>Open:</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Fork</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O2′</td>
+<td><strong>Legal review by a lawyer</strong></td>
+<td>Bonds, bounties and any-chance tests; money transmission; defamation outside the US; truth-label laws</td>
+</tr>
+<tr>
+<td>O3′</td>
+<td><strong>Real costs and volumes</strong></td>
+<td>Agent cost per search, events per day. The recycled-media share is measured in a first pass (D75); still open: breaking news only, outside South Asia</td>
+</tr>
+<tr>
+<td>O10</td>
+<td><strong>The evidence language</strong></td>
+<td>The claim language is typed (D61); evidence facts exist only by example. A fixed set of evidence-fact types is needed, each with its checkability and its rank on the cost-to-fake scale (D36). Draft types: existed-by, derived-from, located/dated, reading, states, said, not-found (D77)</td>
+</tr>
+<tr>
+<td>O7′</td>
+<td><strong>The record's name</strong></td>
+<td><strong>Nexhibit</strong> (D78). Screened on TMview: no live NEXHIBIT mark; the closest are NEXTBIT (EU, software) and DEXIBIT (US, museum software) (D83). Before registering the name: a lawyer's view on those two. Still open: the GitHub org and a domain</td>
+</tr>
+<tr>
+<td>O9</td>
+<td><strong>Beadstreet, the play project</strong></td>
+<td>Designed in outline (§12, D79); its own project on top of the open record. Open: what is fun (playtests); a first puzzle set from the clock's logged fact-checks</td>
+</tr>
+<tr>
+<td>Q8</td>
+<td><strong>Humans: before vs. after</strong></td>
+<td>The best evidence favours corrections after reading; agents first is our answer for now</td>
+</tr>
+<tr>
+<td>—</td>
+<td>Human UI</td>
+<td>Out of scope (D16)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="12-culture-and-beadstreet">12. Culture, and Beadstreet</h2>
+<p>The system's deepest effect may not be any single verdict. Every lookup quietly asks <em>what kind of claim is this?</em> Over time people and agents may learn to sense whether a claim is provable at all, what would change their mind, and how true pieces are arranged into stories (#45). Truth is fuzzy at the level of meaning and judgment and firm at the provable core; the design keeps both.</p>
+<p>Beside the record lives a sister project for play: <strong>Beadstreet</strong>, a glass bead game on top of the record (#50, D63, D79, D80). Its inspiration is Hesse's <em>Das Glasperlenspiel</em> (#47). Arranging the same beads into different wholes is what thinking and creativity are. <em>"Man is only fully human when he plays"</em> (Schiller). The record is the box of beads; Beadstreet is the game, played in public.</p>
+<p><strong>Beads.</strong> A bead is a typed unit from the record: an artifact with its usage map, an evidence fact with its time proof, a question with its kind and number, or an assumption.</p>
+<p><strong>Three moves</strong> (D79):
+- <strong>Arrangement, the heart of the game.</strong> Choose beads for an event, add your assumptions, and write the whole in one line. The game then shows mechanically what the arrangement leaves out from the event's question map, which assumptions the whole needs, and who arranged the same beads differently. A narrative becomes visible as what it is: an angle, a set of assumptions plus an emphasis (D47, #52). Nobody judges whose story is right.
+- <strong>Provenance puzzles, the way in.</strong> Solved, public cases of recycled media: where and when was this really first seen? They teach how finders work, and the best players may become finders.
+- <strong>Unasked questions, the bond back to the record.</strong> Players hunt for the question nobody asked about an event. A hit happens when that question later moves the card. Hits flow back through the free check request (D34), so play fills the gaps in the question map. That gap is the framing attack Stage 4 feared most.</p>
+<p>Later moves: "what would change your mind?" (name the bead that would flip your view, and be told if it appears), and games between humans and agents (find what a machine's arrangement quietly leaves out).</p>
+<p><strong>Rules.</strong>
+- Play never moves a number and never pays money; evidence moves the answer, here too (D29, D64).
+- No puzzle may require identifying a private person (D37).
+- Matters of judgment are first-class: the record only maps them, while the game plays with them freely.
+- Open to anyone, with no ranks of masters.</p>
+<p><strong>The Castalia guard.</strong> In Hesse's novel, the game lives in Castalia, a brilliant order that stopped touching the world, and its master leaves it to teach. Beadstreet is named for the opposite: the game is played in the street, with current beads, and what it finds goes back into the world as questions. A steelman says the game is a workshop for propagandists; the answer is that every arrangement carries its own exposure, what it leaves out and what it assumes, so the game teaches the trick and its antidote together.</p>
+<h2 id="13-sources">13. Sources</h2>
+<p><strong>Checked by web search on 2026-12-14:</strong>
+- Brashier, Pennycook, Berinsky, Rand, "Timing matters when correcting fake news", <em>PNAS</em> 118(5), 2021: after-reading tags cut misclassification a week later by 25.3%, during 8.6%, before 5.7%.
+- Pennycook, Bear, Collins, Rand, "The implied truth effect", <em>Management Science</em> 66(11), 2020.
+- Martínez, "How Much Should We Trust the Dictator's GDP Growth Estimates?", <em>Journal of Political Economy</em> 130(10), 2022: about 35%.
+- Rogers, Zeckhauser, Gino, Norton, Schweitzer, "Artful paltering", <em>JPSP</em> 112(3), 2017.
+- Mozilla CRLite and Clubcards (2025): about 18 MB filter in mid-2024, Clubcards about 54% smaller. <em>Corrected from 6.7 MB.</em>
+- Semantic-cache hijacking: 86% hit rate (CacheAttack, arXiv 2601.23088); 81–89% attack success (NDSS 2026). <em>Corrected wording.</em>
+- <em>Behind the Curve</em> (2018): the 15 degrees per hour gyroscope result (one source).
+- Privacy Pass: RFC 9576 and RFC 9578 (June 2024).
+- Factland: regulatory uncertainty as main obstacle (Fortune, 2024); current status unknown.
+- <em>Stossel v. Meta</em> (N.D. Cal., 2022).
+- Prediction-market law: DLA Piper and RotoWire trackers (US), FIA and Matheson (EU), FCA perimeter report as reported (UK).</p>
+<p><strong>From the wedge measurement, 2026-12-21:</strong>
+- Data Commons ClaimReview feed (CC BY), downloaded 2026-12-21: 101,003 fact-checks from 1,319 sites. Method and scripts in <a href="https://github.com/nexhibit/nexhibit/tree/main/research/wedge/"><code>research/wedge/</code></a>.
+- Seen only in search summaries, UNVERIFIED: AMMeBa (Dufour et al., arXiv 2405.11697, 2024), with context manipulations the majority up to November 2023; BOOM (India), with 20.5% AI fact-checks in 2025; Aos Fatos (Brazil), with 16% AI in 2025.</p>
+<p><strong>From general knowledge, not re-checked:</strong> FTC Policy Statement on Deception (1983, "net impression"); Hanson's market scoring rules; the royalty-farming cases in <a href="https://github.com/nexhibit/nexhibit/blob/main/prior-art.md"><code>prior-art.md</code></a>.</p>
+<hr />
+<p><em>Files: <a href="https://github.com/nexhibit/nexhibit/blob/main/README.md"><code>README.md</code></a> (status, how to read the trail, session log), <a href="https://github.com/nexhibit/nexhibit/blob/main/decisions.md"><code>decisions.md</code></a>, <a href="https://github.com/nexhibit/nexhibit/blob/main/ideas.md"><code>ideas.md</code></a>, <a href="https://github.com/nexhibit/nexhibit/blob/main/questions.md"><code>questions.md</code></a>, <a href="https://github.com/nexhibit/nexhibit/blob/main/glossary.md"><code>glossary.md</code></a>, <a href="https://github.com/nexhibit/nexhibit/blob/main/prior-art.md"><code>prior-art.md</code></a>, <a href="https://github.com/nexhibit/nexhibit/tree/main/notes/"><code>notes/</code></a> (one file per thread and stage; the review in <code>notes/11</code>, the bootstrap in <code>notes/12</code>, Beadstreet in <code>notes/13</code>), <a href="https://github.com/nexhibit/nexhibit/tree/main/research/wedge/"><code>research/wedge/</code></a> (the measurement).</em></p>
+<footer>
+<p>Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Generated from <a href="https://github.com/nexhibit/nexhibit/blob/main/concept.md">concept.md</a>.</p>
+</footer>
+</main>
+</body>
+</html>
