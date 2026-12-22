@@ -11,6 +11,7 @@ Solo, unfunded start: the author works alone, in spare time, without funding. Or
 - **Fix on 2026-12-22 (D85).** The first scheduled run logged only 1 fact-check: one general news feed delivered 100 links without markup and used up most of the page limit. Now the sources take turns, and the clock also reads the public Data Commons ClaimReview feed (last 30 days). Two runs that day added 227 fact-checks, for a total of 278, and 107 were still waiting. The PolitiFact and Correctiv feeds are off, because no markup was found in them, so seven feeds are active.
 - **Anyone can use the ClaimReview tag,** and marketing pages do. The clock now requires a claim and a verdict in words. Two marketing pages were logged before that rule, and they stay in the append-only log.
 - **Coverage is lopsided:** most entries from the public feed come from Sri Lanka, India, Iran and the Philippines. Any statistics from this log must allow for that.
+- **Not the first daily archive.** Fact-Check Insights and claimreview-data also collect fact-checks daily (`notes/prior-art-B.md` §13). What the clock may add is independent proof of dates and image fingerprints.
 
 ## 2. The wedge measurement (B)
 

@@ -117,6 +117,18 @@ Limits: the web-search budget ran out mid-survey and arxiv.org, Wikipedia and se
 - **Steal.** Cofacts: open license, replies attached to message objects. Community Notes: explicit scope flag (post vs media), public data and code. ClaimReview: publisher markup as a seed corpus.
 - **Sources.** API docs, undated: https://developers.google.com/fact-check/tools/api . Poynter, 2025-07-21 (via search summary): https://www.poynter.org/ifcn/2025/google-claimreview-fact-checks-snippets-removed/ . Reporters' Lab census, 2026-06-12: https://reporterslab.org/latest-news/ . VeriTaS, 2026-01: https://arxiv.org/pdf/2601.08611 . Cofacts impact: https://en.cofacts.tw/impact ; README, fetched 2026-10-23: https://raw.githubusercontent.com/cofacts/rumors-api/master/README.md . Community Notes media, 2023-09 (current status UNVERIFIED): https://www.slashgear.com/1387383/twitter-x-community-note-videos/ . Extensions: https://chromewebstore.google.com/detail/mpclaodmeokneaaajfhdlkdfnipdkogh
 
+## 13. Archives of fact-checks (added 2026-12-22)
+
+Missed in the first survey, and found only after the clock (D74) was running. **The clock is not the first daily archive of fact-checks.** What it may add is independent proof of dates (OpenTimestamps) and image fingerprints.
+
+- **Fact-Check Insights.** 257,884 fact-checks from 188 organisations, tagged with ClaimReview or MediaReview, updated daily. JSON and CSV, CC BY, free after registration.
+- **MediaVault.** An archive of images, videos and posts that fact-checkers have examined, filled from MediaReview links and from users. Free for fact-checkers, journalists and researchers after registration.
+- **Who runs them.** Duke Reporters' Lab built both in 2023. In 2025 they were transferred to **Full Fact** and **Fundación Maldita.es**.
+- **claimreview-data** (Martino Mensio, for MisinfoMe). Collects ClaimReviews daily from Data Commons, the Google Fact Check API and the fact-checkers' own sites, then cleans them and normalises the ratings. 1,875 releases on GitHub, the oldest dated 2020-08-24, the latest 2026-12-21. CC BY-NC-SA 4.0, so its data can't go into the CC0 log.
+- **Does not solve.** None of the pages read mention tamper-evident history or proof of dates. MediaVault itself needs a login and was not seen, so this is UNVERIFIED for it.
+- **Steal.** Ask before building: both could be stamped as they are, using fingerprints only.
+- **Sources**, all read 2026-12-22: https://www.factcheckinsights.org/ ; https://www.factcheckinsights.org/about ; https://www.factcheckinsights.org/guide ; https://reporterslab.org/2024/12/03/locking-up-misinfo-in-the-reporters-lab-vault/ ; https://github.com/MartinoMensio/claimreview-data (README and release list).
+
 ## Keying options compared
 
 | Key | Matches | Misses | Attacks | Query privacy |
