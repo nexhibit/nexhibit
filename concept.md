@@ -158,8 +158,8 @@ Example: an explosion at a plant in the port of Rotterdam.
 | **Months 6–18** | Video; improvement bounties; mirrors in two or more jurisdictions; one "provable later" domain with clean ground truth; first paying customers (AI data teams, platform trust-and-safety, fact-checkers) | Stamps per day from independent stampers; bounty fraud; time to answer | Paid revenue under 10% of the budget: then run it as a public-interest archive, which is still a good outcome |
 | **Months 18–36** | The first verdicts: claim language v0 (under 10 properties), plural evaluators, the question map, the pool | Calibration of evaluators against what resolved | Evaluators no better than base rates (then publish evidence maps without numbers); one payer above 40% of revenue; one evaluator above 80% of lookups |
 
-**Where it stands (2026-12-21).** The author has no funding, so the first steps are free ones (D73): the clock, the measurement, publishing, then grants and allies.
-- **The clock runs:** a daily, Bitcoin-timestamped log of published fact-checks with lead-image fingerprints, at github.com/schomsko/factcheck-clock (D74). Its first stamp is in Bitcoin blocks 980967–980972.
+**Where it stands (2026-12-22).** The author has no funding, so the first steps are free ones (D73): the clock, the measurement, publishing, then grants and allies.
+- **The clock runs:** a daily, Bitcoin-timestamped log of published fact-checks with lead-image fingerprints, at github.com/nexhibit/factcheck-clock (D74). Its first stamp is in Bitcoin blocks 980967–980972. Since 2026-12-22 it also reads the public ClaimReview feed (D85), and it holds 278 fact-checks.
 - **The wedge is measured** (first pass, `notes/12`, D75). In a fixed panel of 12 fact-checkers, recycled media were about 71% of media fact-checks in 2021 and about 56% in 2026, while AI-generated media rose from about 0.5% to at least 23%. The wedge holds, far above the kill line, but it is shrinking. So the notary's second job, stamping **authentic captures early**, signed at the scene, is due within about 2–3 years, not someday.
 
 ## 8. How it fails, and the answers (Stage 4)
@@ -208,7 +208,7 @@ This concept was written by one person, in spare time, without funding, with an 
 | O2′ | **Legal review by a lawyer** | Bonds, bounties and any-chance tests; money transmission; defamation outside the US; truth-label laws |
 | O3′ | **Real costs and volumes** | Agent cost per search, events per day. The recycled-media share is measured in a first pass (D75); still open: breaking news only, outside South Asia |
 | O10 | **The evidence language** | The claim language is typed (D61); evidence facts exist only by example. A fixed set of evidence-fact types is needed, each with its checkability and its rank on the cost-to-fake scale (D36). Draft types: existed-by, derived-from, located/dated, reading, states, said, not-found (D77) |
-| O7′ | **The record's name** | **Nexhibit** (D78). Screened on TMview: no live NEXHIBIT mark; the closest are NEXTBIT (EU, software) and DEXIBIT (US, museum software) (D83). Before registering the name: a lawyer's view on those two. Still open: the GitHub org and a domain |
+| O7′ | **The record's name** | **Nexhibit** (D78). Screened on TMview: no live NEXHIBIT mark; the closest are NEXTBIT (EU, software) and DEXIBIT (US, museum software) (D83). Before registering the name: a lawyer's view on those two. The GitHub org `nexhibit` is in use (D84). Still open: a domain |
 | O9 | **Beadstreet, the play project** | Designed in outline (§12, D79); its own project on top of the open record. Open: what is fun (playtests); a first puzzle set from the clock's logged fact-checks |
 | Q8 | **Humans: before vs. after** | The best evidence favours corrections after reading; agents first is our answer for now |
 | — | Human UI | Out of scope (D16) |

@@ -4,10 +4,13 @@ Solo, unfunded start: the author works alone, in spare time, without funding. Or
 
 ## 1. The clock (D73, D74)
 
-- Public repository: github.com/schomsko/factcheck-clock, with MIT code and CC0 data. `clock/` is the local clone.
+- Public repository: github.com/nexhibit/factcheck-clock (moved from the author's account on 2026-12-22), with MIT code and CC0 data. `clock/` is the local clone.
 - It runs daily on GitHub Actions. It reads fact-checkers' feeds, extracts ClaimReview data (claim, rating, *hashed* links to where the claim appeared), fingerprints the lead image (SHA-256 plus dHash), and writes append-only, hash-chained runs stamped with OpenTimestamps. Redaction is by tombstone, and the stamps stay valid.
 - First two runs (2026-12-20): 50 fact-checks. The **first stamp is anchored in Bitcoin, blocks 980967–980972**. Nine feeds are active, and `state/feeds-status.txt` shows their health.
 - Lessons: "Re-run" repeats an old commit, while "Run workflow" uses the current one. The first run's limit of 80 pages hid the late feeds. Fact-checkers often leave the "appearance" field empty (12 of 44 claims had it).
+- **Fix on 2026-12-22 (D85).** The first scheduled run logged only 1 fact-check: one general news feed delivered 100 links without markup and used up most of the page limit. Now the sources take turns, and the clock also reads the public Data Commons ClaimReview feed (last 30 days). Two runs that day added 227 fact-checks, for a total of 278, and 107 were still waiting. The PolitiFact and Correctiv feeds are off, because no markup was found in them, so seven feeds are active.
+- **Anyone can use the ClaimReview tag,** and marketing pages do. The clock now requires a claim and a verdict in words. Two marketing pages were logged before that rule, and they stay in the append-only log.
+- **Coverage is lopsided:** most entries from the public feed come from Sri Lanka, India, Iran and the Philippines. Any statistics from this log must allow for that.
 
 ## 2. The wedge measurement (B)
 

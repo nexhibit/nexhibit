@@ -1,5 +1,5 @@
 .DS_Store
 __pycache__/
 *.pyc
-# the clock is its own repository: github.com/schomsko/factcheck-clock
+# the clock is its own repository: github.com/nexhibit/factcheck-clock
 clock/

@@ -10,13 +10,20 @@ A concept for an open, tamper-evident record of what can be known about news cla
 
 ## Status
 
+- **Published:** this repository, and the concept as a page at <https://nexhibit.github.io/nexhibit/>.
 - **Concept:** draft 4 (2026-12-21). All threads and stages are closed, except the open forks listed in `concept.md` §11.
-- **The clock is running** at github.com/schomsko/factcheck-clock (D73, D74). It is a daily, Bitcoin-timestamped log of published fact-checks, with a fingerprint of each lead image. It started on 2026-12-20, and its first stamp is in Bitcoin blocks 980967–980972.
+- **The clock is running** at github.com/nexhibit/factcheck-clock (D73, D74, D85). It is a daily, Bitcoin-timestamped log of published fact-checks, with a fingerprint of each lead image. It started on 2026-12-20, and its first stamp is in Bitcoin blocks 980967–980972. On 2026-12-22 it held 278 fact-checks.
 - **Wedge measurement** (D75, `notes/12`). Among the media fact-checks of 12 fact-checkers, recycled media were about 71% in 2021 and about 56% in 2026, while AI-generated media went from about 0.5% to at least 23%. The wedge holds, and is shrinking.
 
 ## Next
 
-**Before publishing (D72): all five items done** on 2026-12-21: the bootstrap plan (D73), the privacy and quality review (D76), the name **Nexhibit** (D78), the play project **Beadstreet** (D79, D80), and the cleanup into concept draft 4 (D81). **Left before going public:** a trademark-register check for Nexhibit; reserving the GitHub org `nexhibit`; then publish a page and a GitHub repository (CC BY 4.0), followed by grants and allies.
+Published on 2026-12-21 (D84). Everything planned before that is done: the bootstrap plan (D73), the privacy and quality review (D76), the name (D78, D83), Beadstreet (D79, D80) and concept draft 4 (D81).
+
+1. **Grants:** check the current calls, deadlines and eligibility of funders such as NLnet and the Prototype Fund, then draft one application.
+2. **Allies:** short, personal messages to a few organisations that work on verification or archiving.
+3. **Design:** the evidence language (O10, D77).
+4. **Check the measurement:** a second rater, and a panel that is less centred on Asia (D75).
+5. **Play:** a first Beadstreet puzzle set, from the clock's data.
 
 ## How to read the trail
 
@@ -30,7 +37,7 @@ A concept for an open, tamper-evident record of what can be known about news cla
 | File | What it is |
 |---|---|
 | `concept.md` | The concept: problem, thesis, roles, building blocks, principles, launch, failure modes, legal position, open forks, sources |
-| `decisions.md` | Every decision (D0a–D75), with the reason, the alternatives and the evidence still needed |
+| `decisions.md` | Every decision (D0a–D85), with the reason, the alternatives and the evidence still needed |
 | `ideas.md` | The idea inbox (#1–55) and how each idea was triaged |
 | `questions.md` | Open and answered questions |
 | `glossary.md` | Shared vocabulary |
@@ -43,10 +50,10 @@ A concept for an open, tamper-evident record of what can be known about news cla
 | `notes/13-beadstreet.md` | Beadstreet, the play project |
 | `research_notes/` | Raw research notes behind `notes/04`: partly unverified, kept for the record |
 | `research/wedge/` | Scripts and hand labels for the wedge measurement, reproducible from the public feed |
-| `docs/index.html` | The concept as a web page, built by `tools/build_page.py` (`python tools/build_page.py <repo-url>`) and ready for GitHub Pages (folder `/docs`) |
+| `docs/index.html` | The concept as a web page, built by `tools/build_page.py` (`python tools/build_page.py <repo-url>`) and served by GitHub Pages |
 | `LICENSE` | CC BY 4.0 |
 
-The clock lives in its own repository: github.com/schomsko/factcheck-clock.
+The clock lives in its own repository: github.com/nexhibit/factcheck-clock.
 
 ## Evaluation criteria
 

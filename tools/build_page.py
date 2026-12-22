@@ -14,7 +14,7 @@ import markdown
 
 ROOT = Path(__file__).resolve().parent.parent
 REPO = (sys.argv[1] if len(sys.argv) > 1 else "https://github.com/nexhibit/nexhibit").rstrip("/")
-CLOCK = "https://github.com/schomsko/factcheck-clock"
+CLOCK = "https://github.com/nexhibit/factcheck-clock"
 
 src = (ROOT / "concept.md").read_text()
 title_line, rest = src.split("\n", 1)
@@ -29,7 +29,7 @@ def link_path(m):
         return f"[`{path}`]({REPO}/{kind}/main/{path})"
     return m.group(0)
 rest = re.sub(r"`([A-Za-z0-9_./-]+\.md|[A-Za-z0-9_-]+/(?:[A-Za-z0-9_./-]*)?)`", link_path, rest)
-rest = rest.replace("github.com/schomsko/factcheck-clock", f"[github.com/schomsko/factcheck-clock]({CLOCK})")
+rest = rest.replace("github.com/nexhibit/factcheck-clock", f"[github.com/nexhibit/factcheck-clock]({CLOCK})")
 
 md = markdown.Markdown(extensions=["tables", "toc", "sane_lists"],
                        extension_configs={"toc": {"toc_depth": "2"}})
