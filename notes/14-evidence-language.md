@@ -36,6 +36,8 @@ Where, when, who, how it was made and what it means are **conclusions**, reached
 
 ## 3. The steps (DRAFT, claude, not decided)
 
+*This list failed its first test; see section 6 for the result and the proposed repairs.*
+
 A **step** leads from evidence to a conclusion. One is mechanical. The other five are judgments, and each has a fixed "unless" that says how to attack it.
 
 | Step | What it does | Holds unless | In how many of the 6 cases |
@@ -81,3 +83,60 @@ A **step** leads from evidence to a conclusion. One is mechanical. The other fiv
   - *No file:* evidence the article reports without any file behind it. This is not a failure of the language, but it is counted.
 - **Reading the result:** the lists stay as they are if at least 8 of 10 cases have no type or step failure. A failure that appears in two or more cases calls for a change, whatever the total.
 - **Limit:** the same AI that drafted the lists applies them. This tests coverage, not whether two people would write the same thing.
+
+## 6. Result of the test (2026-12-27)
+
+**The lists failed.** Counted strictly, 5 of 10 cases had no type or step failure; with a lenient reading of *not-found*, 7 of 10. The bar was 8.
+
+The rules were published in commit 374a5c9, whose hash is the seed (`research/evidence/draw.py`, clock at 0a1d2f9, 482 fact-checks). One skip: number 2 of the draw, science.feedback.org, could not be opened. Only the articles were read. Six of the ten are not mainly about images or videos, unlike most of the first six.
+
+| # | Case | Steps used | Failure |
+|---|---|---|---|
+| 1 | [A president's car surrounded "recently"](https://srilanka.factcrescendo.com/2026/12/21/president-anura-vehicle-protesters-april-2022-video-misleading/) (2022 footage) | trust, carry over, work out, absence | Type: open-web search |
+| 3 | [Eight tankers taken off a sanctions list](https://factnameh.com/fa/fact-checks/2026-12-10-eight-iran-linked-vessels-sanctions-list) | trust, work out, identify, read | None. Blur: three ship names with one ID number, *identify* or *work out*? |
+| 4 | [A police video with a false religious claim](https://factly.in/video-of-surat-police-parading-molestation-accused-is-shared-with-a-false-communal-claim/) | trust, carry over, work out | None |
+| 5 | [A cancer drug offered for free](https://srilanka.factcrescendo.com/2026/12/02/free-caboz-cancer-medicine-donation-post-missing-context/) | identify, trust, work out, absence | Type: open-web search. Steps: applying a rule (unregistered drugs may not be sold); "what the post leaves out matters" |
+| 6 | [An AI course at a Tehran university in 1973](https://factnameh.com/fa/fact-checks/2026-12-08-iran-ai-education-in-tehran-1973) (true) | trust | Step: "it fits what else is known about the time" |
+| 7 | [A trial delay "will free" a former president](https://verafiles.org/articles/fact-check-duterte-will-not-be-freed-over-delayed-witness-presentation-in-icc) | (none sufficed) | Step: applying a rule (the court's statute) |
+| 8 | [Two scientists in a "world's top 100 women" list](https://factnameh.com/fa/fact-checks/2026-12-23-iranian-women-scientists-ad-scientific-index-2027) | trust, read | None |
+| 9 | [A bus app "to be extended" to trains](https://srilanka.factcrescendo.com/tamil/will-the-metro-bus-app-be-extended-to-railway-services-in-the-future/) | read, absence, trust | None |
+| 10 | [Traffic lights "in Spain"](https://factnameh.com/fa/fact-checks/2026-11-30-iran-traffic-light-gaza-spain-france) (France, 2025) | identify, trust, carry over, work out, absence | Type: open-web search |
+| 11 | [Doctors running with a heart](https://srilanka.factcrescendo.com/tamil/gampaha-heart-transplant-doctors-running-video-india-2024-false/) (India, 2024) | trust, carry over, work out, identify | None |
+
+**No file:** in cases 4, 5 and 9 someone told the fact-checker something, with no document behind it.
+
+**What failed**
+1. **Open-web searches (3 cases).** "We searched and found nothing" is common, and section 1 excludes it. It never decided a case here.
+2. **Applying a rule (2 cases).** A law, a statute or a medical guideline covers this case, so something follows. None of the six steps says that.
+3. **"It fits" (1 case).** The claim agrees, or clashes, with what else is known. The false-quote case in section 2 has one too: irrigation isn't the deputy minister's portfolio. Section 3 should have listed it.
+4. **"What's left out matters" (1 case).** This may not belong in the language: the question map (D44) already shows which questions a post leaves open.
+
+**Proposed repairs (claude, not decided).** Still four types and six steps; three get wider.
+
+| Now | Repaired | Holds unless |
+|---|---|---|
+| **not-found**: not in this collection | Not in this collection, **or not in this saved search** (engine, words, date, results page). It can be inspected, not repeated, so it stays weak | |
+| **identify**: what is seen is this place, person, thing or technique | This is that: this place, person or thing, **or a case of this rule** | it only looks like it, or an exception applies |
+| **absence**: it would be there if it were true | **expect**: if it were true, we would see this, or would not see that | there is another explanation |
+
+The repairs are made to fit these ten cases, so they prove nothing yet. The next ten in the same draw order would be a fair second test.
+
+## 7. Compared with formal verification languages (2026-12-27)
+
+Prompted by a list from the author: Dafny, SPARK, TLA+, Lean 4 and Rocq, JML and CVL, SMT-LIB. From general knowledge, except where a source is linked.
+
+**The basic difference.** They prove that a program or model meets its specification, and a proof stays proved. Evidence about the world is different: most steps rest on trust or recognition, and new evidence can overturn a conclusion. Here, only *work out* is of their kind.
+
+| Language | What it does | Counterpart here |
+|---|---|---|
+| **SMT-LIB** (Z3) | Standard format for solvers that check whether statements can all be true | The step *work out*. Also a model for the record: one format, many evaluators (D66) |
+| **Lean 4, Rocq** | A proof can come from anyone; a small core checks it. Lean's [`#print axioms`](https://lean-lang.org/doc/reference/latest/Axioms/) lists every assumption a proof rests on | Agents find, a small checker checks (D47, D56). "Holds unless X" is the same kind of list |
+| **Dafny, SPARK** | Contracts: what a piece of code needs, and what it then guarantees | Each step: what it needs, what follows, and an explicit "unless" |
+| **JML, CVL** | Specifications added to code that already exists | Evidence added to articles that already exist |
+| **TLA+** | Finds errors in the design of distributed systems | Not the evidence language, but the protocol: log, stamps, commit-then-reveal |
+
+**A trial with Z3.** The recycled-video case, written out by hand for the solver (`research/evidence/manchester_z3.py`). Asked for every smallest set of assumptions that defeats the claim, it returned the two routes of section 3: (1) the street is in Manchester; (2) Facebook's date, the news date and "same recording" together. So the machine can generate "holds unless" once the steps are typed. It can't tell whether an assumption is true, and the translation into its language was done by hand.
+
+**What the list leaves out.** Languages for rules with exceptions are closer to this problem. [Catala](https://arxiv.org/abs/2103.03198), made for laws, is built on default logic: a rule holds unless an exception applies. That is the form of all five judgment steps. To study next (seen in search results only).
+
+**Taken from this:** use an existing solver for *work out* rather than write one; generate "holds unless" by machine; consider TLA+ for the protocol later. **Not taken:** the word "verified" (section 5.3 of the concept: never call it formally verified news).

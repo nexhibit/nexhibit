@@ -21,7 +21,7 @@ Published on 2026-12-21 (D84). Everything planned before that is done: the boots
 
 1. **Grants:** check the current calls, deadlines and eligibility of funders such as NLnet and the Prototype Fund, then draft one application.
 2. **Allies:** three first messages went out on 2026-12-27 (`notes/12`, section 3). Wait for answers before writing to anyone else.
-3. **Design:** the evidence language (O10). Four evidence types are set (D87); next, the steps from evidence to conclusion, and a test on fresh cases (`notes/14`).
+3. **Design:** the evidence language (O10). Four evidence types are set (D87); the first test on ten fresh cases failed; next, decide on the repairs and test again (`notes/14`, section 6).
 4. **Check the measurement:** an independent rater, and a panel that is less centred on Asia (D86).
 5. **Play:** a first Beadstreet puzzle set, from the clock's data.
 
@@ -48,7 +48,7 @@ Published on 2026-12-21 (D84). Everything planned before that is done: the boots
 | `notes/11-independent-review.md` | The AI-written independent review |
 | `notes/12-bootstrap.md` | The solo bootstrap: the clock and the wedge measurement |
 | `notes/13-beadstreet.md` | Beadstreet, the play project |
-| `notes/14-evidence-language.md` | Evidence types and steps, tested on six real fact-checks |
+| `notes/14-evidence-language.md` | Evidence types and steps, tried on six fact-checks, then tested on ten fresh ones |
 | `research_notes/` | Raw research notes behind `notes/04`: partly unverified, kept for the record |
 | `research/wedge/` | Scripts and hand labels for the wedge measurement, reproducible from the public feed |
 | `docs/index.html` | The concept as a web page, built by `tools/build_page.py` (`python tools/build_page.py <repo-url>`) and served by GitHub Pages |
@@ -98,4 +98,4 @@ These were used to score the options in every thread (D6; criterion 9 added in D
 - **Bootstrap (2026-12-20/21).** Order: clock, measurement, publish, then grants and allies (D73). The clock went public (D74). Wedge measurement (D75). Privacy and quality review of the trail.
 - **Name, play project and cleanup (2026-12-21).** Asked what is new compared with earlier attempts: structured evidence is the hinge, and the evidence language is the main gap (D77). The record is named **Nexhibit**, from the author's portmanteau idea (D78). The play project: arrangements, provenance puzzles and unasked questions (D79), under the author's name **Beadstreet** (D80). Concept draft 4 (D81).
 - **Correction and first contacts (2026-12-22 to 12-27).** The clock's sources were widened (D85). The wedge figures were corrected after the articles themselves were read (D86). First messages went to three possible allies.
-- **Evidence language (2026-12-27).** Six real fact-checks written out by hand gave four evidence types and the rule "no file, no fact" (D87), plus a draft list of six steps (`notes/14`).
+- **Evidence language (2026-12-27).** Six real fact-checks written out by hand gave four evidence types and the rule "no file, no fact" (D87), plus a draft list of six steps. A test on ten randomly drawn cases, with rules published beforehand, failed: 5 of 10, or 7 read leniently, against a bar of 8. Repairs proposed (`notes/14`).
