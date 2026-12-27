@@ -12,7 +12,7 @@
 - **Settling question**: the key of a claim, the question whose answer settles it, written in the tiny claim language (D43, D61).
 - **Reading**: one meaning of an ambiguous claim. **Received reading**: how the audience understood it, used until the claimant says which reading they meant. **Context request**: the standing, dated question to the claimant (D51, D53).
 - **Claim kind**: provable now, provable later, or matter of judgment (D38).
-- **Evidence fact**: a mechanically checkable statement, such as "this file existed at this address by time T", paid when verified and new, whichever way it points (D65). Its typed language is still open (D77).
+- **Evidence fact**: a mechanically checkable statement, such as "this file existed at this address by time T", paid when verified and new, whichever way it points (D65). It has one of four types: existed-by, matches, shows, not-found, and always points at a stamped file (D87).
 - **Assumption**: a judgment step stated explicitly in a derivation. An angle is a set of assumptions (D47).
 - **Evaluator**: a named, versioned method that computes a card's number from the shared evidence facts and assumptions, with a public track record (D66).
 - **Card**: the face of a verdict: words, a number, one line stating the correct fact (or "Contested"), and "holds unless X" (D9, D10).

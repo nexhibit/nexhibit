@@ -70,7 +70,7 @@ Example: an explosion at a plant in the port of Rotterdam.
 - **The claim language** is a tiny fixed vocabulary on Wikidata's statement model: subject (entity ID, event anchor, artifact hash) + one of about 20 properties (*occurred, time of, located at, number affected, earliest appearance of, depicts, said, acted, value of, status of, caused by*…) + answer type + qualifiers ("as of", definition, reading) + resolution rule. Not writable means matter of judgment. New properties only via the slow path (D61, D60).
 - **Events** are nameless anchors; **processes** (a pandemic, inflation) are anchored by their claims (D45).
 - **Ambiguity:** identical words can be different claims ("Who's on First?"). Ambiguous claims are split into readings; agents disagreeing on the formal form is the detector (D51, D61).
-- **Evidence facts** need a typed language too, as precise as the claim language: existed-by, derived-from, located/dated, reading, states, said, not-found, each with its checkability and its cost to fake. Structured evidence is the hinge of the design, and this language is its main open gap (O10, D77).
+- **Evidence facts** have four types (D87): **existed-by** (this file existed by this time), **matches** (two files are the same except for this part), **shows** (this can be seen, read, heard or measured at this spot, and with what) and **not-found** (this is not in this named collection, as of this date). **No file, no fact.** Where, when, who and what it means are conclusions, reached by explicit steps. Structured evidence is the hinge of the design; the list of steps is still a draft (O10, `notes/14`).
 
 ### 5.2 Claim kinds and the grey zone
 - Provable now, provable later, matter of judgment (D38).
@@ -187,7 +187,7 @@ This concept was written by one person, in spare time, without funding, with an 
 
 - **Check the wedge measurement:** an independent rater for the 150 labels, which an AI made from the full articles, and a panel outside South Asia (`research/wedge/`, reproducible from public data).
 - **Extend the clock:** more feeds, video, mirrors; people who know transparency logs, timestamping or provenance (Certificate Transparency, Sigstore, OpenTimestamps, C2PA).
-- **Design the evidence language** (O10): people who know Wikidata, nanopublications, GRADE or OSINT methods.
+- **Test and finish the evidence language** (O10, `notes/14`): people who know Wikidata, nanopublications, GRADE or OSINT methods.
 - **Test the earliest-copy lookup:** fact-checking teams who do reverse image searches every day.
 - **Review the mechanism:** economists and mechanism designers, especially on evidence-fact bounties, evaluator scoring and sybil limits (sections 5.3, 5.7).
 - **Legal review:** bounties and bonds, money transmission, defamation outside the US, truth-label laws (section 9).
@@ -207,7 +207,7 @@ This concept was written by one person, in spare time, without funding, with an 
 |---|---|---|
 | O2′ | **Legal review by a lawyer** | Bonds, bounties and any-chance tests; money transmission; defamation outside the US; truth-label laws |
 | O3′ | **Real costs and volumes** | Agent cost per search, events per day. The recycled-media share is measured (D75, D86); still open: breaking news only, outside South Asia |
-| O10 | **The evidence language** | The claim language is typed (D61); evidence facts exist only by example. A fixed set of evidence-fact types is needed, each with its checkability and its rank on the cost-to-fake scale (D36). Draft types: existed-by, derived-from, located/dated, reading, states, said, not-found (D77) |
+| O10 | **The evidence language** | The claim language is typed (D61), and evidence facts now have four types (D87). Open: the fixed list of steps from evidence to conclusion (draft in `notes/14`), what each type costs to fake (D36), and a fair test on fresh cases |
 | O7′ | **The record's name** | **Nexhibit** (D78). Screened on TMview: no live NEXHIBIT mark; the closest are NEXTBIT (EU, software) and DEXIBIT (US, museum software) (D83). Before registering the name: a lawyer's view on those two. The GitHub org `nexhibit` is in use (D84). Still open: a domain |
 | O9 | **Beadstreet, the play project** | Designed in outline (§12, D79); its own project on top of the open record. Open: what is fun (playtests); a first puzzle set from the clock's logged fact-checks |
 | Q8 | **Humans: before vs. after** | The best evidence favours corrections after reading; agents first is our answer for now |
@@ -259,4 +259,4 @@ Later moves: "what would change your mind?" (name the bead that would flip your 
 
 ---
 
-*Files: `README.md` (status, how to read the trail, session log), `decisions.md`, `ideas.md`, `questions.md`, `glossary.md`, `prior-art.md`, `notes/` (one file per thread and stage; the review in `notes/11`, the bootstrap in `notes/12`, Beadstreet in `notes/13`), `research/wedge/` (the measurement).*
+*Files: `README.md` (status, how to read the trail, session log), `decisions.md`, `ideas.md`, `questions.md`, `glossary.md`, `prior-art.md`, `notes/` (one file per thread and stage; the review in `notes/11`, the bootstrap in `notes/12`, Beadstreet in `notes/13`, the evidence language in `notes/14`), `research/wedge/` (the measurement).*
