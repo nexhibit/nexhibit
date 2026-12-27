@@ -6,6 +6,8 @@
 
 ## 1. The four evidence types (D87, provisional)
 
+*D88 widened* not-found*; the current wording is in section 8.*
+
 | Type | Meaning | Must also say |
 |---|---|---|
 | **existed-by** | This file existed by this time | The kind of time proof (ranked in D36) |
@@ -36,7 +38,7 @@ Where, when, who, how it was made and what it means are **conclusions**, reached
 
 ## 3. The steps (DRAFT, claude, not decided)
 
-*This list failed its first test; see section 6 for the result and the proposed repairs.*
+*This is the first list. It failed its first test. The current list is in section 8 (D88).*
 
 A **step** leads from evidence to a conclusion. One is mechanical. The other five are judgments, and each has a fixed "unless" that says how to attack it.
 
@@ -111,7 +113,7 @@ The rules were published in commit 374a5c9, whose hash is the seed (`research/ev
 3. **"It fits" (1 case).** The claim agrees, or clashes, with what else is known. The false-quote case in section 2 has one too: irrigation isn't the deputy minister's portfolio. Section 3 should have listed it.
 4. **"What's left out matters" (1 case).** This may not belong in the language: the question map (D44) already shows which questions a post leaves open.
 
-**Proposed repairs (claude, not decided).** Still four types and six steps; three get wider.
+**Repairs (proposed by claude, adopted provisionally as D88).** Still four types and six steps; three get wider.
 
 | Now | Repaired | Holds unless |
 |---|---|---|
@@ -140,3 +142,30 @@ Prompted by a list from the author: Dafny, SPARK, TLA+, Lean 4 and Rocq, JML and
 **What the list leaves out.** Languages for rules with exceptions are closer to this problem. [Catala](https://arxiv.org/abs/2103.03198), made for laws, is built on default logic: a rule holds unless an exception applies. That is the form of all five judgment steps. To study next (seen in search results only).
 
 **Taken from this:** use an existing solver for *work out* rather than write one; generate "holds unless" by machine; consider TLA+ for the protocol later. **Not taken:** the word "verified" (section 5.3 of the concept: never call it formally verified news).
+
+## 8. The current lists (D88, provisional)
+
+**Evidence types.** No file, no fact.
+- **existed-by**: this file existed by this time (and the kind of time proof).
+- **matches**: these two files are the same, except for this part.
+- **shows**: this can be seen, read, heard or measured in this file, at this spot (and with what).
+- **not-found**: this is not in this named collection, as of this date, or not in this **saved search** (engine, words, date, results page). A saved search can be inspected, not repeated, so it is weak.
+
+**Steps.**
+
+| Step | What it does | Holds unless |
+|---|---|---|
+| **work out** | Compare dates, add numbers, apply logic | (a machine can check it) |
+| **trust** | Take the word of a person, document, platform or tool | the source is wrong or lying |
+| **carry over** | What holds for one file holds for its match | the part that differs matters |
+| **identify** | This is that: this place, person, thing or technique, or a case of this rule | it only looks like it, or an exception applies |
+| **expect** | If it were true, we would see this, or would not see that | there is another explanation |
+| **read** | These words mean this | they meant something else (then split into readings, D51) |
+
+## 9. The second test (2026-12-27)
+
+**Rules, fixed and published before the articles were read.** Same draw order, task, counts and bar as in section 5, with the lists of section 8, unchanged. The cases are the next ten in that order that can be opened, after leaving out a second article about the same claim: **numbers 12, 14, 15, 16, 17, 20, 21, 23, 27 and 28.** Skipped: 13, 18, 22, 24, 25 and 26 (sites could not be opened) and 19 (same claim as 17).
+- **Already seen:** the address, claim and rating of each case, when the draw was listed; not the articles.
+- **Open-web searches** count as *not-found* only if the article names the engine or the words, or the outlets searched. Otherwise they are counted as *no file*, not as a type failure.
+- **"What the post leaves out matters"** is left to the question map (D44). It is counted separately, and the result is given with and without it as a failure.
+- **If the lists fail again** (fewer than 8 of 10), no more patching: the steps get rethought.
