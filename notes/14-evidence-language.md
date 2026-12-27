@@ -169,3 +169,29 @@ Prompted by a list from the author: Dafny, SPARK, TLA+, Lean 4 and Rocq, JML and
 - **Open-web searches** count as *not-found* only if the article names the engine or the words, or the outlets searched. Otherwise they are counted as *no file*, not as a type failure.
 - **"What the post leaves out matters"** is left to the question map (D44). It is counted separately, and the result is given with and without it as a failure.
 - **If the lists fail again** (fewer than 8 of 10), no more patching: the steps get rethought.
+
+## 10. Result of the second test (2026-12-27)
+
+**The lists held, narrowly.** 9 of 10 cases had no type or step failure; 8 of 10 if "what the post leaves out matters" counts as a failure. The bar was 8. Rules published in commit 821be6d, before the articles were read.
+
+| # | Case | Steps used | Failure, or close call |
+|---|---|---|---|
+| 12 | [State land leased "below its value"](https://srilanka.factcrescendo.com/2026/12/22/otters-club-land-prime-lands-lease-valuation-planning-missing-context/) | trust, work out, read, identify | None. Left out: the process began under earlier governments. Close call: may these two prices be compared at all? |
+| 14 | [A fake quote card: "doctors from India"](https://srilanka.factcrescendo.com/english/health-minister-nalinda-india-doctors-strike-siyatha-card-false/) | expect, trust | None |
+| 15 | [An AI video of a secret meeting](https://factly.in/video-of-bla-chief-brahamdagh-bugti-meeting-the-indian-ambassador-in-switzerland-is-ai-manipulated/) | identify, trust | None |
+| 16 | [A quiz show with a swapped question](https://factly.in/an-edited-kbc-video-is-being-falsely-shared-as-amitabh-bachchan-asking-a-political-question-about-punjabs-anti-drug-efforts/) | trust, work out, expect | None |
+| 17 | [A dam "cracked", so its gates were opened](https://srilanka.factcrescendo.com/english/victoria-dam-crack-spill-gates-ai-video-false/) | identify, trust, work out, expect | None. Close call: no step is called *cause*. It is built from a rule (the gates open by themselves above 438 m), the measured level and the dates |
+| 20 | [A clipped speech, blamed on the wrong party](https://factly.in/clipped-video-of-hindu-mahasabha-leader-mocking-politicians-falsely-shared-as-a-bjp-rss-leaders-remarks/) | identify, trust, carry over, read | None |
+| 21 | [A man filming in the year 2055](https://factnameh.com/fa/fact-checks/2026-11-23-white-mask-2055-time-travel-fictional-video) | trust, identify | None. Blur: is the clip part of the film project by *identify* or by *carry over*? |
+| 23 | [A new WhatsApp rule "for the whole world"](https://srilanka.factcrescendo.com/2026/12/08/whatsapp-sim-binding-sri-lanka-india-only-misleading/) | identify, trust, expect | None |
+| 27 | [Fake cards with a party's excuse](https://srilanka.factcrescendo.com/english/namal-airbus-age-25-slpp-quote-card-false/) | expect, identify, work out, trust | None |
+| 28 | [An electric comb that "cures baldness"](https://factnameh.com/fa/fact-checks/2026-12-07-electric-comb-hair-regrowth-mice-study) | trust, read | **Step:** from mice to people |
+
+**How firm is this?** Not very. The same AI wrote the lists, applied them and judged the close calls. Someone stricter could count *cause* (17) and the price comparison (12) as failures as well; that would leave 7 of 10, below the bar.
+
+**The one failure.** Whether a result in mice holds for people fits no step. *Carry over* has the right "unless" (the part that differs matters), but speaks only of files. By the rules, one case is not enough for a change. Noted as a candidate: widen *carry over* to samples and models.
+
+**What the 26 cases show together** (the first six, then two tests of ten)
+- **Trust is used in 25 of 26.** The list treats all trust alike, but a platform's date, a detector's score, a ministry's statement and a denial by the person concerned are very different. This is the weakest part of the language.
+- **Interviews leave no file.** In 7 of the 20 test cases (4, 5, 9, 12, 14, 17, 27) the fact-checkers asked someone and report the answer without a document. A signed, stamped statement would close that gap.
+- **All 20 test cases fit the four evidence types**, once a saved search counts.
