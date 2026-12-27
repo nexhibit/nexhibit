@@ -66,3 +66,13 @@ These fit our panel. India-heavy sources show AI rising faster.
 - 2026 is a partial year, to 2026-12-20.
 
 **Not done (later, if useful):** an independent human rater on the 150 items; a non-Asian panel; AMMeBa's own data on Kaggle (needs an account).
+
+## 3. Allies: first messages (2026-12-27)
+
+Drafted with Claude, sent by the author.
+
+| To | How | Question | Answer |
+|---|---|---|---|
+| GADMO / TU Dortmund (German-Austrian fact-checking network) | Direct message, in German | Do the recycled and AI shares fit what they see in German-language fact-checks? Would someone label the sample independently? | Open |
+| Fact-Check Insights / MediaVault (Full Fact and Maldita.es) | Email | Do the archives already keep tamper-evident proof of dates? If not, would it be useful? | Open |
+| claimreview-data (Martino Mensio) | [Public issue #5](https://github.com/MartinoMensio/claimreview-data/issues/5) | Would timestamps on the daily releases be welcome, as a pull request? | Open |
