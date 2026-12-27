@@ -21,7 +21,7 @@ Published on 2026-12-21 (D84). Everything planned before that is done: the boots
 
 1. **Grants:** check the current calls, deadlines and eligibility of funders such as NLnet and the Prototype Fund, then draft one application.
 2. **Allies:** three first messages went out on 2026-12-27 (`notes/12`, section 3). Wait for answers before writing to anyone else.
-3. **Design:** the evidence language (O10). Four evidence types are set (D87); the first test on ten fresh cases failed; repaired (D88), they held narrowly in a second (`notes/14`, section 10). Next: tell kinds of trust apart, and have someone else apply the lists.
+3. **Design:** the evidence language (O10). Four evidence types are set (D87); the first test on ten fresh cases failed; repaired (D88), they held narrowly in a second (`notes/14`, section 10). No step rests on trust any more (D89). Next: have someone else apply the lists.
 4. **Check the measurement:** an independent rater, and a panel that is less centred on Asia (D86).
 5. **Play:** a first Beadstreet puzzle set, from the clock's data.
 
@@ -37,7 +37,7 @@ Published on 2026-12-21 (D84). Everything planned before that is done: the boots
 | File | What it is |
 |---|---|
 | `concept.md` | The concept: problem, thesis, roles, building blocks, principles, launch, failure modes, legal position, open forks, sources |
-| `decisions.md` | Every decision (D0a–D88), with the reason, the alternatives and the evidence still needed |
+| `decisions.md` | Every decision (D0a–D89), with the reason, the alternatives and the evidence still needed |
 | `ideas.md` | The idea inbox (#1–55) and how each idea was triaged |
 | `questions.md` | Open and answered questions |
 | `glossary.md` | Shared vocabulary |

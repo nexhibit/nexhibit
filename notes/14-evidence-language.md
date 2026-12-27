@@ -143,7 +143,9 @@ Prompted by a list from the author: Dafny, SPARK, TLA+, Lean 4 and Rocq, JML and
 
 **Taken from this:** use an existing solver for *work out* rather than write one; generate "holds unless" by machine; consider TLA+ for the protocol later. **Not taken:** the word "verified" (section 5.3 of the concept: never call it formally verified news).
 
-## 8. The current lists (D88, provisional)
+## 8. The lists as repaired (D88, provisional)
+
+*D89 replaced the step* trust*; the current steps are in section 11.*
 
 **Evidence types.** No file, no fact.
 - **existed-by**: this file existed by this time (and the kind of time proof).
@@ -195,3 +197,26 @@ Prompted by a list from the author: Dafny, SPARK, TLA+, Lean 4 and Rocq, JML and
 - **Trust is used in 25 of 26.** The list treats all trust alike, but a platform's date, a detector's score, a ministry's statement and a denial by the person concerned are very different. This is the weakest part of the language.
 - **Interviews leave no file.** In 7 of the 20 test cases (4, 5, 9, 12, 14, 17, 27) the fact-checkers asked someone and report the answer without a document. A signed, stamped statement would close that gap.
 - **All 20 test cases fit the four evidence types**, once a saved search counts.
+
+## 11. Without trust (D89, provisional)
+
+**The author's objection:** trust in people and organizations is the main problem in news anyway, so can the language do without it?
+
+**Not completely, but no step may rest on it.** News is about things the reader didn't see, and a timestamp proves that a file existed, not that its content is true. What can go is having to believe one particular source.
+
+**The rules**
+- *Trust* is no longer a step. "X says so" is evidence of the type *shows*: it proves that X said it, never that it is so.
+- A new step takes its place, **corroborate**: separate sources show the same thing. Holds unless they copied each other, or share an interest.
+- **Where the word makes it so** (a law, a sanctions list, a ranking, a ruling), the document is the fact. Only its being genuine is needed.
+- **Where only one source says it, the record says exactly that:** "only X says this". The question stays open.
+
+**The six steps now:** work out, corroborate, carry over, identify, expect, read.
+
+**The price.** More questions stay open, above all in the first hours and about things only insiders know. And "trust nobody" also helps liars, so the record must show just as clearly when something is well confirmed.
+
+**Rules for the recheck of all 26 cases, published before it was done**
+- **Question:** is there a route to the article's main finding in which nothing rests on a single source's word?
+- **Outcomes:** *answered*; *answered, weakly* (the only such route is "nothing was found where it should be"); *only X says so*.
+- A **date shown by a platform** is that platform's word. It counts as corroborated only if a separate organization dates the thing too.
+- A link in the article counts as a public file that shows what the article says it shows. Something the fact-checker was only told does not count.
+- **Limit:** done by the same AI, from the articles alone. My guess beforehand was "roughly 20 of 26".
