@@ -220,3 +220,35 @@ Prompted by a list from the author: Dafny, SPARK, TLA+, Lean 4 and Rocq, JML and
 - A **date shown by a platform** is that platform's word. It counts as corroborated only if a separate organization dates the thing too.
 - A link in the article counts as a public file that shows what the article says it shows. Something the fact-checker was only told does not count.
 - **Limit:** done by the same AI, from the articles alone. My guess beforehand was "roughly 20 of 26".
+
+## 12. Result of the recheck without trust (2026-12-27)
+
+**20 of 26 cases still reach their main finding without resting on a single source's word.** Two reach it only weakly, and four end at "only X says so". The rules were published in commit f5e0b12. The first six cases are A1–A6, in the order of section 2; the others keep their draw numbers.
+
+| Outcome | Cases | How |
+|---|---|---|
+| **Answered: anyone can look** (11) | A1, A5, A6, 9, 10, 15, 17, 20, 21, 27, 28 | It is visible or recorded: police uniforms and shop signs, film lights, a full speech, a parliament recording, a cup whose handle comes and goes |
+| **Answered: the word makes it so** (5) | 3, 5, 7, 8, 23 | A sanctions list, a register of medicines, a court's statute, a ranking, a government order |
+| **Answered: corroborated** (4) | A2, A4, 1, 11 | Two platforms, or a platform and a broadcaster or parliament, date the same thing; two separate detectors agree |
+| **Answered, weakly** (2) | A3, 14 | Both are false quotes: nothing was found where it should be, and beyond that there is only the denial |
+| **Only X says so** (4) | 4, 6, 12, 16 | See below |
+
+**The four that end at one source**
+- **4, who was arrested:** the police report, the news reports and the answer to the fact-checker all go back to the **police**. Many reports, one source.
+- **6, the 1973 AI course:** the document is genuine because **one unnamed professor**, quoted by a student newspaper, says so. That it fits the time doesn't prove it.
+- **12, the state land:** the authority, the ministry and the company all took part in the deal, so they **share an interest**. Key documents are confidential.
+- **16, the quiz show:** the comparison proves that one version was altered. Which one rests on **YouTube's date** alone. A second dated copy would settle it.
+
+**Answered, but with a part that rests on one source**
+- **17, the dam:** anyone can see that the video doesn't show this dam. That no crack caused the gates to open, **only the dam's operator says**.
+- **A5:** the number of people receiving food aid comes only from the agency. The dispute about its meaning doesn't depend on it.
+- **28:** the result in mice comes only from its authors. That nothing is shown for people can be read in the paper itself.
+
+**What this teaches**
+- **Losing *trust* cost little, and what it cost is informative.** The four cases are the ones where a reader should be told "only X says this".
+- **Counting sources is not enough.** Case 4 has many reports and one origin; case 12 has three parties and one interest. *Corroborate* needs both checks: copied? same interest?
+- **What has to be separate is the record, not the content.** In A2 the second post may well be a copy, but two organizations dated it independently.
+- **Independent stamps replace a platform's word.** Case 16 fails only for lack of a second date. Stamping media early (D36, the clock) closes exactly this gap.
+- **False quotes are the hard case.** You can't prove that nobody said something. A public place where people sign what they did say would help more than any search.
+
+**How firm is this?** The result equals the guess I published beforehand, made by the same judge, so it confirms little. The links in the articles were not opened. Another judge might move cases 5, 16, 17 and 21.
