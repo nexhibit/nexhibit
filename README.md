@@ -23,7 +23,7 @@ Published on 2026-12-21 (D84). Everything planned before that is done: the boots
 2. **Allies:** three first messages went out on 2026-12-27 (`notes/12`, section 3). Wait for answers before writing to anyone else.
 3. **Design:** the evidence language (O10). Four evidence types are set (D87); the first test on ten fresh cases failed; repaired (D88), they held narrowly in a second (`notes/14`, section 10). No step rests on trust any more (D89); 20 of 26 cases still reach their main finding that way (section 12). Next: have someone else apply the lists.
 4. **Check the measurement:** an independent rater, and a panel that is less centred on Asia (D86).
-5. **Play:** a first Beadstreet puzzle set, from the clock's data.
+5. **Play:** the first Beadstreet puzzle is built: [The arrest in Toronto](https://nexhibit.github.io/nexhibit/beadstreet/toronto-arrest.html). It doubles as a test of the evidence language by other people. Next: watch someone play it, then build more from the clock's data.
 
 ## How to read the trail
 

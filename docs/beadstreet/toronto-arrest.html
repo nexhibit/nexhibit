@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beadstreet, puzzle 1: The arrest in Toronto</title>
+<meta name="description" content="A small game on real evidence: string the beads to the answer without having to believe anyone.">
+<style>
+:root { --bg:#fdfcf9; --fg:#1f1f1d; --muted:#6b6a64; --rule:#e4e1d8; --card:#ffffff; --accent:#2f5d50; --on-accent:#ffffff;
+  --exists:#b7791f; --matches:#7a4fa3; --shows:#2c6fa6; --made:#2f5d50; --warn:#9a3d1f; --sans:system-ui,-apple-system,"Segoe UI",sans-serif; }
+@media (prefers-color-scheme: dark) { :root { --bg:#161615; --fg:#e8e6e1; --muted:#a3a19a; --rule:#33322f; --card:#1f1e1c; --accent:#8cc2b0; --on-accent:#161615;
+  --exists:#e0a94f; --matches:#b893dd; --shows:#7db4e2; --made:#8cc2b0; --warn:#eb9a7b; } }
+* { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.55 Charter,"Bitstream Charter","Iowan Old Style",Georgia,serif; }
+main { max-width:46rem; margin:0 auto; padding:2rem 1.25rem 2rem; }
+.kicker { font:600 13px/1.4 var(--sans); letter-spacing:.04em; color:var(--accent); margin:0 0 .25rem; }
+h1 { font-size:2.1rem; line-height:1.15; margin:0 0 1rem; text-wrap:balance; }
+h2 { font-size:1.2rem; margin:2rem 0 .6rem; }
+a { color:var(--accent); text-underline-offset:2px; }
+.claim { border-left:3px solid var(--warn); margin:1rem 0; padding:.1rem 0 .1rem 1rem; }
+.claim p { margin:.2rem 0; } .claim .q { font-size:1.2rem; }
+.small { font:14px/1.5 var(--sans); color:var(--muted); }
+.goals { list-style:none; padding:0; margin:1rem 0 0; font:15px/1.45 var(--sans); }
+.goals li { display:flex; gap:.6rem; align-items:center; padding:.15rem 0; color:var(--muted); }
+.goals li.on { color:var(--fg); }
+.dot,.bead i { flex:none; border-radius:50%; display:inline-block; }
+.dot { width:16px; height:16px; border:2px solid var(--muted); }
+.on .dot { border-color:transparent; background:radial-gradient(circle at 32% 28%,#fff 0 9%,var(--made) 45%); }
+.beads { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr)); gap:.6rem; }
+.bead { --c:var(--shows); display:flex; gap:.75rem; text-align:left; width:100%; color:inherit; background:var(--card); border:1.5px solid var(--rule); border-radius:12px;
+  padding:.7rem .8rem; font-family:inherit; font-size:16px; line-height:1.4; cursor:pointer; }
+.bead i { width:24px; height:24px; margin-top:1px; background:radial-gradient(circle at 32% 28%,#fff 0 8%,var(--c) 48%); }
+.bead small { display:block; font:12.5px/1.4 var(--sans); color:var(--muted); margin-top:.15rem; }
+.bead[data-t="existed-by"] { --c:var(--exists); } .bead[data-t="matches"] { --c:var(--matches); } .bead[data-t="conclusion"] { --c:var(--made); } .bead[data-t="claim"] { --c:var(--warn); }
+.bead:hover { border-color:var(--c); }
+.bead[aria-pressed="true"] { border-color:var(--c); box-shadow:0 0 0 2px var(--c); }
+button:focus-visible,a:focus-visible,summary:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+.bar { position:sticky; bottom:0; background:var(--bg); border-top:1px solid var(--rule); margin:1.5rem -1.25rem 0; padding:.75rem 1.25rem calc(.75rem + env(safe-area-inset-bottom)); }
+.msg { font:15px/1.45 var(--sans); margin:0 0 .6rem; min-height:2.9em; }
+.msg.bad { color:var(--warn); } .msg.good { color:var(--accent); }
+.steps { display:grid; grid-template-columns:repeat(3,1fr); gap:.4rem; }
+.step { font:600 15px/1.2 var(--sans); padding:.7rem .3rem; border-radius:999px; border:1.5px solid var(--accent); color:var(--accent); background:transparent; cursor:pointer; }
+.step:hover { background:var(--accent); color:var(--on-accent); }
+.tools { display:flex; flex-wrap:wrap; gap:.25rem 1.1rem; margin-top:.5rem; }
+.link { font:14px/1.5 var(--sans); background:none; border:0; padding:.25rem 0; color:var(--accent); text-decoration:underline; text-underline-offset:2px; cursor:pointer; }
+dl.key { display:grid; grid-template-columns:auto 1fr; gap:.2rem .9rem; margin:.5rem 0; font:15px/1.45 var(--sans); } dl.key dt { font-weight:600; } dl.key dd { margin:0; color:var(--muted); }
+details { margin:1rem 0; } summary { cursor:pointer; font:600 15px/1.5 var(--sans); color:var(--accent); }
+.route { border:1px solid var(--rule); border-radius:12px; background:var(--card); padding:1rem 1.1rem; margin:.75rem 0; }
+.route h3 { margin:0 0 .5rem; font-size:1.05rem; }
+.route ol { list-style:none; margin:0; padding:0 0 0 1.4rem; position:relative; }
+.route ol::before { content:""; position:absolute; left:7px; top:.7rem; bottom:.9rem; width:2px; background:var(--made); }
+.route li { position:relative; padding:.25rem 0; font-size:16px; line-height:1.4; }
+.route li::before { content:""; position:absolute; left:-1.4rem; top:.5rem; width:16px; height:16px; border-radius:50%; background:radial-gradient(circle at 32% 28%,#fff 0 9%,var(--made) 48%); }
+.route li b { font:600 14px/1.4 var(--sans); color:var(--accent); }
+.unless { margin:.6rem 0 0; font-size:16px; }
+textarea { width:100%; min-height:9rem; font:13px/1.45 ui-monospace,Menlo,Consolas,monospace; color:var(--fg); background:var(--card); border:1px solid var(--rule); border-radius:8px; padding:.6rem; }
+footer { border-top:1px solid var(--rule); margin-top:2.5rem; padding-top:1rem; }
+[hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">Beadstreet, puzzle 1</p>
+<h1>The arrest in Toronto</h1>
+<div class="claim">
+<p class="small">A video is shared with this claim (in our words):</p>
+<p class="q">Canadian police arrest the man who waved a Khalistani separatist flag during the Indian prime minister’s speech in Toronto.</p>
+</div>
+<p>The claim is wrong. <strong>Can you show it without asking anyone to believe you, or anybody else?</strong></p>
+<p>Tap the beads that belong together, then choose the string that ties them. A good tie makes a new bead you can use again.</p>
+<ul class="goals" id="goals">
+<li id="g1"><span class="dot"></span>Find a route to “the claim is wrong”</li>
+<li id="g2"><span class="dot"></span>Find a route that rests on nobody’s word</li>
+<li id="g3"><span class="dot"></span>Find two separate routes</li>
+</ul>
+<details>
+<summary>What the six strings mean</summary>
+<dl class="key" id="key"></dl>
+</details>
+
+<h2>The beads</h2>
+<div class="beads" id="given"></div>
+<div id="madeWrap" hidden><h2>Beads you made</h2><div class="beads" id="made"></div></div>
+
+<section id="result" hidden>
+<h2>Your strings</h2>
+<div id="routes"></div>
+<p class="small">In this puzzle you took the beads as given. To look for yourself, open the fact-check below and follow its links.</p>
+<details id="truth"><summary>What the fact-checkers found (gives everything away)</summary>
+<p>The video shows an arrest in Manchester, England. Factly read the words on the uniforms, found the street from the shop signs, and found older copies dated 18 November, before the speech on 12 December. <a href="https://factly.in/unrelated-video-from-manchester-england-shared-as-canadian-police-arrest-man-who-waved-khalistani-flag-during-pm-modis-address-in-toronto/">Read their article</a>.</p>
+<p><strong>Still open:</strong> why the man was arrested. Factly couldn’t confirm it, and neither can your string.</p>
+</details>
+<details id="share"><summary>Would you tie it differently? Show us your string</summary>
+<p>This game also tests a language for evidence. Where players disagree with it, the language is probably unclear. This page sends and stores nothing; your moves are only here:</p>
+<textarea id="log" readonly aria-label="Your moves"></textarea>
+<p class="tools"><button class="link" id="copy" type="button">Copy my moves</button> <a class="link" id="issue" href="#" target="_blank" rel="noopener">Post them on GitHub (public)</a></p>
+</details>
+</section>
+
+<div class="bar">
+<p class="msg" id="msg" role="status" aria-live="polite">Start by tapping a bead.</p>
+<div class="steps" id="steps"></div>
+<div class="tools">
+<button class="link" id="hint" type="button">Hint</button>
+<button class="link" id="disagree" type="button" hidden>I’d tie it anyway</button>
+<button class="link" id="clear" type="button">Clear selection</button>
+<button class="link" id="restart" type="button">Start again</button>
+</div>
+</div>
+
+<footer class="small">
+<p>The beads come from one published fact-check by Factly. We didn’t open the video, posts and map it links to. Built by Andreas Goldstein with Claude, an AI assistant. Beadstreet is the play project of <a href="../">Nexhibit</a>.</p>
+</footer>
+</main>
+<script>
+const STEPS = {
+  "work out": "Compare dates, add up, apply logic",
+  "corroborate": "Separate sources show the same thing",
+  "carry over": "What holds for one file holds for its match",
+  "identify": "This is that place, person or thing",
+  "expect": "If it were true, we would see this, or would not see that",
+  "read": "These words mean this"
+};
+const GIVEN = {
+  claim: ["claim", "The post says: Toronto, after the speech.", "What you are testing"],
+  uni:   ["shows", "The officers’ backs read GREATER MANCHESTER POLICE.", "Seen in the video"],
+  copy:  ["existed-by", "A Facebook post with an older copy is dated 18 November 2026.", "The date is Facebook’s"],
+  fact:  ["shows", "Factly, a fact-checking site, rates the claim “Misleading”.", "Read on their page"],
+  shop:  ["shows", "Two shop signs are visible: Five Guys and Morrisons.", "Seen in the video"],
+  news:  ["shows", "Three news outlets report the speech, held on 12 December 2026.", "Read on three separate sites"],
+  same:  ["matches", "The older copy and the shared video show the same scenes.", "Compared by eye"],
+  cap:   ["shows", "The caption of an older post says “Arrested by Manchester UK Police”.", "Written by whoever posted it"],
+  map:   ["shows", "A public map leads to a street with both shops: 17 Oldham Street, Manchester.", "Anyone can look it up"],
+  copy2: ["existed-by", "A second Facebook post with the same scenes has the same date.", "The date is Facebook’s"]
+};
+const MADE = {
+  place: "The video was filmed in Manchester.",
+  older: "The older copy was there before the speech.",
+  early: "The shared video existed by 18 November.",
+  notThere: "The claim is wrong: this isn’t Toronto.",
+  tooEarly: "The claim is wrong: the video is older than the speech."
+};
+const FB = "Facebook’s date is wrong";
+const has = (s, ...x) => x.every(k => s.has(k));
+const only = (s, ...x) => [...s].every(k => x.includes(k));
+const anyCopy = s => s.has("copy") || s.has("copy2");
+// Each rule: string, test on the selected beads, new bead, "holds unless", optional note.
+const RULES = [
+  ["identify", s => only(s,"uni","shop","map") && (has(s,"uni") || has(s,"shop","map")), "place", s => has(s,"shop","map") ? "the street only looks like this one" : "the uniforms are costumes, or the officers were elsewhere"],
+  ["read", s => only(s,"uni"), "place", () => "the uniforms are costumes, or the officers were elsewhere", "Fair: you read the words. We would call this “identify”, so your choice is a useful clue for us."],
+  ["expect", s => has(s,"uni") && only(s,"uni","claim"), "notThere", () => "there is another reason for Manchester uniforms in Toronto"],
+  ["work out", s => has(s,"place") && only(s,"place","claim"), "notThere", () => ""],
+  ["expect", s => has(s,"place","claim") && only(s,"place","claim"), "notThere", () => "", "That works. We would call it “work out”, because two places can’t both be right."],
+  ["carry over", s => anyCopy(s) && has(s,"same") && only(s,"copy","copy2","same"), "early", () => FB + ", or the scenes only look the same"],
+  ["work out", s => anyCopy(s) && has(s,"news") && only(s,"copy","copy2","news","claim"), "older", () => FB],
+  ["work out", s => has(s,"early","news") && only(s,"early","news","claim"), "tooEarly", () => ""],
+  ["carry over", s => has(s,"older","same") && only(s,"older","same","claim"), "tooEarly", () => "the scenes only look the same"]
+];
+const $ = id => document.getElementById(id);
+let sel, made, log, hints, lastBad;
+
+function complaint(step, s) {
+  const k = [...s];
+  if (s.has("notThere") || s.has("tooEarly")) return "You already have an answer there. Look for a second route that doesn’t use the same beads.";
+  if (s.has("fact")) return "“Misleading” is a verdict. It proves that Factly says so, nothing more. What did they look at?";
+  if (step === "corroborate") {
+    if (s.has("cap")) return "The person who wrote the caption may simply have read the uniforms. That’s a copy, not a second source.";
+    if (anyCopy(s) && only(s,"copy","copy2","same")) return "Two posts, but both dates come from Facebook. That’s one source.";
+    if (only(s,"news")) return "Three outlets agree already. You can use this bead as it is.";
+    if (only(s,"uni","shop","map")) return "Both clues are in the same video, so they aren’t separate sources. Try another string on these beads.";
+    return "These beads don’t come from separate sources that show the same thing.";
+  }
+  if (s.has("cap")) return "This proves that somebody wrote it, nothing more. Leave this bead out.";
+  if (only(s,"claim")) return "That is what you’re testing. Set it against something.";
+  const other = RULES.find(r => r[0] !== step && r[1](s));
+  if (other) return "The right beads, but another string.";
+  if (step === "work out" && anyCopy(s) && has(s,"same","news")) return "That’s two ties in one. First tie two of these, then use the new bead.";
+  if (step === "identify" && only(s,"shop")) return "Many cities have these shops. Which bead shows where both of them stand?";
+  if (step === "identify" && only(s,"map")) return "Nothing connects the map with the video yet.";
+  if (anyCopy(s) && only(s,"copy","copy2")) return "That’s about the older copy. What connects it with the video that was shared, or with the speech?";
+  if (only(s,"early") || only(s,"early","claim")) return "Early compared with what? You need the date of the speech.";
+  if (only(s,"news") || only(s,"news","claim")) return "Now you know when the speech was. What can you compare it with?";
+  if (only(s,"same") || only(s,"same","claim")) return "The two match. But what do you know about the older copy?";
+  for (const x of k) { const t = new Set(k.filter(y => y !== x)); if (t.size && RULES.some(r => r[0] === step && r[1](t))) return "Almost: one of these beads isn’t needed here."; }
+  return "This string doesn’t hold these beads together.";
+}
+const textOf = k => GIVEN[k] ? GIVEN[k][1] : MADE[k];
+function say(t, cls) { $("msg").textContent = t; $("msg").className = "msg " + (cls || ""); }
+
+function tie(step) {
+  if (!sel.size) return say("First tap the beads you want to tie.", "bad");
+  const s = new Set(sel), rule = RULES.find(r => r[0] === step && r[1](s)), names = [...s].join(" + ");
+  $("disagree").hidden = true; lastBad = null;
+  if (!rule) {
+    log.push(`${step}: ${names} -> no`); lastBad = log.length - 1; $("disagree").hidden = false;
+    say(complaint(step, s), "bad"); return renderResult();
+  }
+  const out = rule[2], prev = made[out] || [];
+  const made_ = { step, from: [...s], unless: rule[3](s) };
+  log.push(`${step}: ${names} -> ${out}`);
+  const again = prev.some(m => m.step === step && m.from.join() === made_.from.join());
+  if (!again) made[out] = [...prev, made_];
+  sel.clear(); hints = 0;
+  say(again ? "You already have this one." : (rule[4] || "It holds. ") + (rule[4] ? "" : "New bead: " + MADE[out]), "good");
+  render();
+  if (!again) $(out === "notThere" || out === "tooEarly" ? "result" : "madeWrap").scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+}
+// A finished route: walk back from the answer to the beads it hangs on.
+function trace(id, m) {
+  let lines = [], unless = new Set();
+  for (const f of m.from) if (made[f]) { const t = trace(f, made[f][0]); lines.push(...t.lines); t.unless.forEach(u => unless.add(u)); }
+  if (m.unless) unless.add(m.unless);
+  lines.push([m.step, m.from.filter(f => f !== "claim").map(textOf), MADE[id]]);
+  return { lines, unless };
+}
+function routes() { return ["notThere", "tooEarly"].filter(k => made[k]).map(k => ({ k, ...trace(k, made[k][0]) })); }
+function beadButton(k, t, text, sub) {
+  const b = document.createElement("button"); b.type = "button"; b.className = "bead"; b.dataset.t = t; b.dataset.k = k;
+  b.setAttribute("aria-pressed", sel.has(k));
+  b.append(document.createElement("i")); const d = document.createElement("span"); d.textContent = text;
+  const m = document.createElement("small"); m.textContent = t === "conclusion" || t === "claim" ? sub : t + " · " + sub; d.append(m); b.append(d);
+  b.onclick = () => { sel.has(k) ? sel.delete(k) : sel.add(k); b.setAttribute("aria-pressed", sel.has(k)); $("disagree").hidden = true;
+    say(sel.size ? `${sel.size} bead${sel.size > 1 ? "s" : ""} chosen. Now choose a string.` : "Tap the beads that belong together."); };
+  return b;
+}
+function render() {
+  $("given").replaceChildren(...Object.entries(GIVEN).map(([k, v]) => beadButton(k, ...v)));
+  const ks = Object.keys(made); $("madeWrap").hidden = !ks.length;
+  $("made").replaceChildren(...ks.map(k => { const u = [...trace(k, made[k][0]).unless]; return beadButton(k, "conclusion", MADE[k], u.length ? "Holds unless " + u.join("; or ") : "Follows from its beads"); }));
+  $("g1").classList.toggle("on", !!(made.notThere || made.tooEarly)); $("g2").classList.toggle("on", !!made.notThere);
+  $("g3").classList.toggle("on", !!(made.notThere && made.tooEarly));
+  renderResult();
+}
+function renderResult() {
+  const rs = routes(); $("result").hidden = !rs.length;
+  const box = $("routes"); box.replaceChildren();
+  for (const r of rs) {
+    const d = document.createElement("div"); d.className = "route";
+    const h = document.createElement("h3"); h.textContent = r.k === "notThere" ? "By place: nobody’s word needed" : "By time: rests on Facebook’s word"; d.append(h);
+    const ol = document.createElement("ol");
+    for (const [step, from, to] of r.lines) { const li = document.createElement("li"), b = document.createElement("b"); b.textContent = step + ": "; li.append(b, from.join(" + ") + " → " + to); ol.append(li); }
+    const p = document.createElement("p"); p.className = "unless"; p.textContent = "Holds unless " + [...r.unless].join("; or ") + ".";
+    d.append(ol, p); box.append(d);
+  }
+  if (rs.length) { const p = document.createElement("p");
+    p.textContent = rs.length === 2 ? "Two separate routes: a single mistake can’t break both. That’s the best this case offers."
+      : rs[0].k === "tooEarly" ? "It works, but if Facebook’s date is wrong, your string snaps. Is there a route that asks you to believe nobody?" : "Anyone can check this by looking. There is a second route, by time.";
+    box.append(p); }
+  const text = "Beadstreet puzzle 1 (toronto-arrest), version 1\n" + log.map((l, i) => `${i + 1}. ${l}`).join("\n");
+  $("log").value = text;
+  $("issue").href = "https://github.com/nexhibit/nexhibit/issues/new?title=" + encodeURIComponent("Beadstreet puzzle 1: my string") + "&body=" + encodeURIComponent(text.slice(-3500) + "\n\nWhat I would tie differently, and why:\n");
+}
+function restart() { sel = new Set(); made = {}; log = []; hints = 0; lastBad = null; $("disagree").hidden = true; $("truth").open = $("share").open = false; render(); say("Start by tapping a bead."); }
+$("hint").onclick = () => {
+  const list = !made.notThere ? [ "Some beads only tell you what somebody says. Look for beads you could check with your own eyes.",
+      made.place ? "Your Manchester bead and the claim can’t both be right. Which string compares things?" : "What do the uniforms tell you about the place?",
+      made.place ? "Tie “filmed in Manchester” with “work out”." : "Tie the uniforms with “identify”." ]
+    : !made.tooEarly ? [ "The second route is about time, not place.", made.early ? "You know how old the video is. When was the speech?" : "The older copy has a date. What makes that date count for the shared video too?",
+      made.early ? "Tie your new bead and the news reports with “work out”." : "Tie the older copy and “the same scenes” with “carry over”." ]
+    : [ "You’ve found everything. Open “What the fact-checkers found” to compare." ];
+  say(list[Math.min(hints, list.length - 1)]); hints++; log.push("(hint)"); renderResult();
+};
+$("disagree").onclick = () => { if (lastBad !== null) { log[lastBad] += "  [player: I'd tie it anyway]"; lastBad = null; } $("disagree").hidden = true; renderResult();
+  say("Noted in your moves. Once you’ve found a route, you can copy them below and tell us why.", "good"); };
+$("clear").onclick = () => { sel.clear(); render(); say("Selection cleared."); };
+$("restart").onclick = restart;
+$("copy").onclick = async () => { try { await navigator.clipboard.writeText($("log").value); } catch { $("log").select(); document.execCommand("copy"); } say("Copied.", "good"); };
+for (const [k, v] of Object.entries(STEPS)) {
+  const b = document.createElement("button"); b.type = "button"; b.className = "step"; b.textContent = k; b.title = v; b.onclick = () => tie(k); $("steps").append(b);
+  const dt = document.createElement("dt"), dd = document.createElement("dd"); dt.textContent = k; dd.textContent = v; $("key").append(dt, dd);
+}
+restart();
+</script>
+</body>
+</html>

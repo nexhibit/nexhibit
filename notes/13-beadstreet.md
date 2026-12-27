@@ -35,3 +35,13 @@ A **bead** is a typed unit from the record: an artifact with its usage map, an e
 - Worked: the author's by-the-way idea (Beadstreet) turned the review's strongest cultural warning into the name itself.
 - Worked: structured evidence (D77) gave the game a precise unit, the bead, at no extra cost.
 - Watch: the project now has three names: Nexhibit (the record), Beadstreet (the game), Glasperlenspiel (the inspiration). Explain each once and use them consistently.
+
+## First puzzle: The arrest in Toronto (2026-12-27)
+`docs/beadstreet/toronto-arrest.html`, one page without a server. It sends and stores nothing.
+
+- **The move:** choose beads (evidence), then one of the six strings (the steps of D89). A good tie makes a new bead. Three goals: find a route, find one that rests on nobody's word, find two separate ones.
+- **Two traps teach D89:** the fact-checker's verdict and a caption. Two posts with the same platform date don't corroborate each other either.
+- **It tests the language too.** Players can mark "I'd tie it anyway" and post their moves as a public GitHub issue. Where they disagree with the page, the language is probably unclear.
+- **Checked by machine:** all 6,138 combinations of the ten given beads with the six strings; 17 are accepted, none of which uses the verdict or the caption.
+- **Limits:** the beads come from Factly's article alone, so the player still takes them as given; the page says so. The claim is in our words. The page doesn't show the video or name the arrested man (D37).
+- **Still open:** is it fun? Nobody but its maker has played it.

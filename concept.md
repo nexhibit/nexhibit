@@ -223,7 +223,7 @@ Beside the record lives a sister project for play: **Beadstreet**, a glass bead 
 
 **Three moves** (D79):
 - **Arrangement, the heart of the game.** Choose beads for an event, add your assumptions, and write the whole in one line. The game then shows mechanically what the arrangement leaves out from the event's question map, which assumptions the whole needs, and who arranged the same beads differently. A narrative becomes visible as what it is: an angle, a set of assumptions plus an emphasis (D47, #52). Nobody judges whose story is right.
-- **Provenance puzzles, the way in.** Solved, public cases of recycled media: where and when was this really first seen? They teach how finders work, and the best players may become finders.
+- **Provenance puzzles, the way in.** Solved, public cases of recycled media: where and when was this really first seen? They teach how finders work, and the best players may become finders. A first one is playable: [The arrest in Toronto](https://nexhibit.github.io/nexhibit/beadstreet/toronto-arrest.html).
 - **Unasked questions, the bond back to the record.** Players hunt for the question nobody asked about an event. A hit happens when that question later moves the card. Hits flow back through the free check request (D34), so play fills the gaps in the question map. That gap is the framing attack Stage 4 feared most.
 
 Later moves: "what would change your mind?" (name the bead that would flip your view, and be told if it appears), and games between humans and agents (find what a machine's arrangement quietly leaves out).

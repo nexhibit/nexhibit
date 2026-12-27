@@ -62,7 +62,7 @@ A **step** leads from evidence to a conclusion. One is mechanical. The other fiv
 
 **What this shows.**
 - **Trust is in every case.** Three routes do without anyone's word: the place in the recycled video, the lights in the staged one, and the missing quote, though *absence* is weak on its own. Finders should look for such a route first.
-- **Two routes count as separate only if they share no file and no assumption** (in the spirit of D41 and D46).
+- **Two routes count as separate only if they share no file and no assumption** (in the spirit of D41 and D46). *Found while building the first puzzle: the disputed file itself is in every route, so the rule should say "no other file".*
 - **A route is no stronger than its weakest step.** The card's "holds unless X" (D9) can be generated from it.
 
 **Precedent.** Argumentation schemes (Walton) pair each common form of argument, such as expert opinion or argument from sign, with critical questions that attack it; his 1996 list has 26. The "unless" column borrows that form and keeps only what these cases used. Seen in search results only, the books not read: [overview](https://en.wikipedia.org/wiki/Argumentation_scheme). Also to study: a fact-check dataset that sorts evidence by its role ([arXiv 2601.07985](https://arxiv.org/abs/2601.07985)), UNVERIFIED.
