@@ -68,3 +68,16 @@ A **step** leads from evidence to a conclusion. One is mechanical. The other fiv
 - How the steps are written down formally, and what the checker checks (D47).
 - Whether *trust* should be split by kind of source (person, platform, issuer, tool), given how often it appears; issuers and tools already have track records (D49, D56).
 - What each type costs to fake (D36).
+
+## 5. A test on fresh cases (2026-12-27)
+
+**Rules, fixed and published before any case was drawn.**
+- **Draw:** all fact-checks in the clock's log up to today, without the six cases above, in an order shuffled with the hash of the commit that contains these rules as the seed. Take the first ten that can be opened and read. Skip a second article about the same claim. List every skip.
+- **Task:** write down the evidence the article uses for its main verdict, and the steps from it to that verdict, using only the four types (section 1) and the six steps (section 3), unchanged.
+- **Count, per case:**
+  - *Type failure:* evidence that fits none of the four types.
+  - *Step failure:* a move that fits none of the six steps.
+  - *Blur:* two types or two steps fit equally well.
+  - *No file:* evidence the article reports without any file behind it. This is not a failure of the language, but it is counted.
+- **Reading the result:** the lists stay as they are if at least 8 of 10 cases have no type or step failure. A failure that appears in two or more cases calls for a change, whatever the total.
+- **Limit:** the same AI that drafted the lists applies them. This tests coverage, not whether two people would write the same thing.
