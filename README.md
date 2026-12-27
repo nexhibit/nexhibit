@@ -13,7 +13,7 @@ A concept for an open, tamper-evident record of what can be known about news cla
 - **Published:** this repository, and the concept as a page at <https://nexhibit.github.io/nexhibit/>.
 - **Concept:** draft 4 (2026-12-21). All threads and stages are closed, except the open forks listed in `concept.md` §11.
 - **The clock is running** at github.com/nexhibit/factcheck-clock (D73, D74, D85). It is a daily, Bitcoin-timestamped log of published fact-checks, with a fingerprint of each lead image. It started on 2026-12-20, and its first stamp is in Bitcoin blocks 980967–980972. On 2026-12-22 it held 278 fact-checks.
-- **Wedge measurement** (D75, `notes/12`). Among the media fact-checks of 12 fact-checkers, recycled media were about 71% in 2021 and about 56% in 2026, while AI-generated media went from about 0.5% to at least 23%. The wedge holds, and is shrinking.
+- **Wedge measurement** (D75, corrected in D86, `notes/12`). Among the media fact-checks of 12 fact-checkers, recycled media were about 75% in 2021 and about 64% in 2026, while AI-generated media went from about 1% to about 18%. The wedge holds, and is shrinking.
 
 ## Next
 
@@ -22,7 +22,7 @@ Published on 2026-12-21 (D84). Everything planned before that is done: the boots
 1. **Grants:** check the current calls, deadlines and eligibility of funders such as NLnet and the Prototype Fund, then draft one application.
 2. **Allies:** short, personal messages to a few organisations that work on verification or archiving.
 3. **Design:** the evidence language (O10, D77).
-4. **Check the measurement:** a second rater, and a panel that is less centred on Asia (D75).
+4. **Check the measurement:** an independent rater, and a panel that is less centred on Asia (D86).
 5. **Play:** a first Beadstreet puzzle set, from the clock's data.
 
 ## How to read the trail
@@ -37,7 +37,7 @@ Published on 2026-12-21 (D84). Everything planned before that is done: the boots
 | File | What it is |
 |---|---|
 | `concept.md` | The concept: problem, thesis, roles, building blocks, principles, launch, failure modes, legal position, open forks, sources |
-| `decisions.md` | Every decision (D0a–D85), with the reason, the alternatives and the evidence still needed |
+| `decisions.md` | Every decision (D0a–D86), with the reason, the alternatives and the evidence still needed |
 | `ideas.md` | The idea inbox (#1–55) and how each idea was triaged |
 | `questions.md` | Open and answered questions |
 | `glossary.md` | Shared vocabulary |

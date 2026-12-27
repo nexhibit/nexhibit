@@ -160,7 +160,7 @@ Example: an explosion at a plant in the port of Rotterdam.
 
 **Where it stands (2026-12-22).** The author has no funding, so the first steps are free ones (D73): the clock, the measurement, publishing, then grants and allies.
 - **The clock runs:** a daily, Bitcoin-timestamped log of published fact-checks with lead-image fingerprints, at github.com/nexhibit/factcheck-clock (D74). Its first stamp is in Bitcoin blocks 980967–980972. Since 2026-12-22 it also reads the public ClaimReview feed (D85), and it holds 278 fact-checks.
-- **The wedge is measured** (first pass, `notes/12`, D75). In a fixed panel of 12 fact-checkers, recycled media were about 71% of media fact-checks in 2021 and about 56% in 2026, while AI-generated media rose from about 0.5% to at least 23%. The wedge holds, far above the kill line, but it is shrinking. So the notary's second job, stamping **authentic captures early**, signed at the scene, is due within about 2–3 years, not someday.
+- **The wedge is measured** (`notes/12`, D75, corrected in D86). In a fixed panel of 12 fact-checkers, recycled media were about 75% of media fact-checks in 2021 and about 64% in 2026, while AI-generated media rose from about 1% to about 18% (90% range 12–23%). The wedge holds, far above the kill line, but it is shrinking. So the notary's second job, stamping **authentic captures early**, signed at the scene, is due within about 3–5 years, not someday.
 
 ## 8. How it fails, and the answers (Stage 4)
 
@@ -185,7 +185,7 @@ Example: an explosion at a plant in the port of Rotterdam.
 
 This concept was written by one person, in spare time, without funding, with an AI assistant. It is published so that others can carry parts of it. Useful contributions, roughly in the order they matter:
 
-- **Check the wedge measurement:** a second rater for the 150 hand labels, and a panel outside South Asia (`research/wedge/`, reproducible from public data).
+- **Check the wedge measurement:** an independent rater for the 150 labels, which an AI made from the full articles, and a panel outside South Asia (`research/wedge/`, reproducible from public data).
 - **Extend the clock:** more feeds, video, mirrors; people who know transparency logs, timestamping or provenance (Certificate Transparency, Sigstore, OpenTimestamps, C2PA).
 - **Design the evidence language** (O10): people who know Wikidata, nanopublications, GRADE or OSINT methods.
 - **Test the earliest-copy lookup:** fact-checking teams who do reverse image searches every day.
@@ -206,7 +206,7 @@ This concept was written by one person, in spare time, without funding, with an 
 | # | Fork | Notes |
 |---|---|---|
 | O2′ | **Legal review by a lawyer** | Bonds, bounties and any-chance tests; money transmission; defamation outside the US; truth-label laws |
-| O3′ | **Real costs and volumes** | Agent cost per search, events per day. The recycled-media share is measured in a first pass (D75); still open: breaking news only, outside South Asia |
+| O3′ | **Real costs and volumes** | Agent cost per search, events per day. The recycled-media share is measured (D75, D86); still open: breaking news only, outside South Asia |
 | O10 | **The evidence language** | The claim language is typed (D61); evidence facts exist only by example. A fixed set of evidence-fact types is needed, each with its checkability and its rank on the cost-to-fake scale (D36). Draft types: existed-by, derived-from, located/dated, reading, states, said, not-found (D77) |
 | O7′ | **The record's name** | **Nexhibit** (D78). Screened on TMview: no live NEXHIBIT mark; the closest are NEXTBIT (EU, software) and DEXIBIT (US, museum software) (D83). Before registering the name: a lawyer's view on those two. The GitHub org `nexhibit` is in use (D84). Still open: a domain |
 | O9 | **Beadstreet, the play project** | Designed in outline (§12, D79); its own project on top of the open record. Open: what is fun (playtests); a first puzzle set from the clock's logged fact-checks |
