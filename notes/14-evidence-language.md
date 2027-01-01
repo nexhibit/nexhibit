@@ -207,6 +207,7 @@ Prompted by a list from the author: Dafny, SPARK, TLA+, Lean 4 and Rocq, JML and
 **The rules**
 - *Trust* is no longer a step. "X says so" is evidence of the type *shows*: it proves that X said it, never that it is so.
 - A new step takes its place, **corroborate**: separate sources show the same thing. Holds unless they copied each other, or share an interest.
+- **When two sources count as one (D91).** For a given claim, if one copied the other (a mirror, translation or excerpt), or if they share an interest in it. The link is made for that claim only. The record shows who made it and why, and a later entry can withdraw it.
 - **Where the word makes it so** (a law, a sanctions list, a ranking, a ruling), the document is the fact. Only its being genuine is needed.
 - **Where only one source says it, the record says exactly that:** "only X says this". The question stays open.
 
