@@ -20,6 +20,7 @@ Limits: the web-search budget ran out mid-survey and arxiv.org, Wikipedia and se
 | Claim matching | Active; CheckThat 2026 dropped it | 0.8 to 0.96 recall@10, no false-positive evidence |
 | Event clustering | Live, mediocre accuracy | Good grouping, weak verdict key |
 | Existing lookups | Supply shrinking | URL-to-verdict largely unserved |
+| Investigation workspaces (evid.studio) | New, free sign-up | Strong before publication; no outside proof for readers |
 
 ## 1. LLM prefix caching and KV reuse
 
@@ -128,6 +129,17 @@ Missed in the first survey, and found only after the clock (D74) was running. **
 - **Does not solve.** None of the pages read mention tamper-evident history or proof of dates. MediaVault itself needs a login and was not seen, so this is UNVERIFIED for it.
 - **Steal.** Ask before building: both could be stamped as they are, using fingerprints only.
 - **Sources**, all read 2026-12-22: https://www.factcheckinsights.org/ ; https://www.factcheckinsights.org/about ; https://www.factcheckinsights.org/guide ; https://reporterslab.org/2024/12/03/locking-up-misinfo-in-the-reporters-lab-vault/ ; https://github.com/MartinoMensio/claimreview-data (README and release list).
+
+## 14. Investigation workspaces: evid.studio (added 2027-01-01)
+
+- **What/status.** A private workspace where a newsroom collects evidence, links people, companies and payments, and writes the report. Apparently made by the investigative journalist and hacker Lilith Wittmann: on 2026-12-31 she announced that the tool she had used for months was now public (bring your own API and AI keys, use at your own risk). Her post's short link was not opened, and evid.studio names nobody, so the match is an inference. Free to sign up.
+- **Solves.** Everything before publication. Citations point to a passage, a page area or a second of a recording in a saved version. An editor decides each claim and gives a reason. Competing explanations are compared side by side, without a probability.
+- **Agrees with us.** A matching fingerprint can't prove that the contents are true. Copies of one source count as one. An empty search can't establish absence (compare D88, D89).
+- **Does not solve.** The reader outside the team. I found no proof of dates from outside, and no public page where anyone can check a case; the evidence package's file list is unsigned. I found no open-source licence either.
+- **Steal.** The **shared-origin link**: an editor marks one source as a mirror, translation or derivative of another. The pair then counts as one source for that specific claim, and the link can be undone. It covers copying, not a shared interest, and D89 needs both.
+- **For Nexhibit.** Don't build a tool for investigators. Be the public layer after one: stamp a finished evidence package, so that others can check it.
+- **Limits.** From the documentation only: 9 of 68 guides read in full, the rest in part or by keyword. The product was not used.
+- **Sources**, all read 2027-01-01: https://evid.studio/docs ; https://evid.studio/docs/source-checks ; https://evid.studio/docs/claims ; https://evid.studio/docs/hypotheses ; https://evid.studio/docs/corrections ; https://evid.studio/docs/exhibits ; https://evid.studio/docs/research ; announcement: https://x.com/LilithWittmann/status/2138745522668396747
 
 ## Keying options compared
 
