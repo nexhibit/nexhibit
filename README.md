@@ -37,7 +37,7 @@ Published on 2026-12-21 (D84). Everything planned before that is done: the boots
 | File | What it is |
 |---|---|
 | `concept.md` | The concept: problem, thesis, roles, building blocks, principles, launch, failure modes, legal position, open forks, sources |
-| `decisions.md` | Every decision (D0a–D91), with the reason, the alternatives and the evidence still needed |
+| `decisions.md` | Every decision (D0a–D92), with the reason, the alternatives and the evidence still needed |
 | `ideas.md` | The idea inbox (#1–55) and how each idea was triaged |
 | `questions.md` | Open and answered questions |
 | `glossary.md` | Shared vocabulary |

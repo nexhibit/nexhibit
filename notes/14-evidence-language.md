@@ -191,7 +191,7 @@ Prompted by a list from the author: Dafny, SPARK, TLA+, Lean 4 and Rocq, JML and
 
 **How firm is this?** Not very. The same AI wrote the lists, applied them and judged the close calls. Someone stricter could count *cause* (17) and the price comparison (12) as failures as well; that would leave 7 of 10, below the bar.
 
-**The one failure.** Whether a result in mice holds for people fits no step. *Carry over* has the right "unless" (the part that differs matters), but speaks only of files. By the rules, one case is not enough for a change. Noted as a candidate: widen *carry over* to samples and models.
+**The one failure.** Whether a result in mice holds for people fits no step. *Carry over* has the right "unless" (the part that differs matters), but speaks only of files. By the rules, one case is not enough for a change. Noted as a candidate: widen *carry over* to samples and models. *Adopted later by the author's choice (D92, section 11).*
 
 **What the 26 cases show together** (the first six, then two tests of ten)
 - **Trust is used in 25 of 26.** The list treats all trust alike, but a platform's date, a detector's score, a ministry's statement and a denial by the person concerned are very different. This is the weakest part of the language.
@@ -210,6 +210,7 @@ Prompted by a list from the author: Dafny, SPARK, TLA+, Lean 4 and Rocq, JML and
 - **When two sources count as one (D91).** For a given claim, if one copied the other (a mirror, translation or excerpt), or if they share an interest in it. The link is made for that claim only. The record shows who made it and why, and a later entry can withdraw it.
 - **Where the word makes it so** (a law, a sanctions list, a ranking, a ruling), the document is the fact. Only its being genuine is needed.
 - **Where only one source says it, the record says exactly that:** "only X says this". The question stays open.
+- ***Carry over* is wider (D92).** What holds for one holds for its match, or for others like it. Holds unless the difference matters, or too few were checked. So it also covers going from mice to people, or from a few cases to all.
 
 **The six steps now:** work out, corroborate, carry over, identify, expect, read.
 
